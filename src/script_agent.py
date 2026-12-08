@@ -60,8 +60,9 @@ class ChemistryScriptAgent:
     ) -> T:
         fallback_chain = [
             self.settings.gemini_text_model,
-            "gemini-4-argon",
             "gemini-3.5-flash-lite",
+            "gemini-3.1-flash-lite",
+            "gemini-4-hydrogen",
         ]
         # Hilangkan duplikat sambil mempertahankan urutan prioritas
         models_to_try = list(dict.fromkeys(m for m in fallback_chain if m))

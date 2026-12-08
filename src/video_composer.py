@@ -105,8 +105,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 def _ken_burns_filter(motion: str, frames: int, width: int, height: int, fps: int) -> str:
-    """Filter zoompan halus (resolusi kerja 2x agar gerakan bebas jitter)."""
-    work_w, work_h = width * 2, height * 2
+    """Filter zoompan halus dan cepat pada resolusi 1080x1920."""
+    work_w, work_h = width, height
     denom = max(frames - 1, 1)
 
     if motion == "zoom_out":
@@ -192,9 +192,9 @@ class VideoComposer:
                     "-c:v",
                     "libx264",
                     "-preset",
-                    "medium",
+                    "veryfast",
                     "-crf",
-                    "20",
+                    "21",
                     "-pix_fmt",
                     "yuv420p",
                     "-c:a",
@@ -267,9 +267,9 @@ class VideoComposer:
                     "-level",
                     "4.1",
                     "-preset",
-                    "medium",
+                    "veryfast",
                     "-crf",
-                    "20",
+                    "21",
                     "-pix_fmt",
                     "yuv420p",
                     "-c:a",
@@ -298,9 +298,9 @@ class VideoComposer:
                     "-level",
                     "4.1",
                     "-preset",
-                    "medium",
+                    "veryfast",
                     "-crf",
-                    "20",
+                    "21",
                     "-pix_fmt",
                     "yuv420p",
                     "-c:a",

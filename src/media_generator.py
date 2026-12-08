@@ -3,13 +3,14 @@ from __future__ import annotations
 import asyncio
 import base64
 import logging
+import math
 import subprocess
 import time
 import wave
 from pathlib import Path
 
 from google import genai
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from .config import Settings
 from .models import GeneratedSceneMedia, ScenePlan, VideoScript
@@ -99,11 +100,16 @@ class MediaGenerator:
         self.settings = settings
         self._client: genai.Client | None = None
         self._tts_client: genai.Client | None = None
+        self._image_quota_exhausted: bool = False
+        self._tts_quota_exhausted: bool = False
 
     @property
     def client(self) -> genai.Client:
         if self._client is None:
-            self._client = genai.Client(api_key=self.settings.gemini_api_key)
+            self._client = genai.Client(
+                api_key=self.settings.gemini_api_key,
+                http_options={"timeout": 30000},
+            )
         return self._client
 
     @property
@@ -111,29 +117,36 @@ class MediaGenerator:
         if self._tts_client is None:
             self._tts_client = genai.Client(
                 api_key=self.settings.gemini_api_key,
-                http_options={"api_version": "v1beta"},
+                http_options={"api_version": "v1beta", "timeout": 30000},
             )
         return self._tts_client
 
+    @staticmethod
+    def _is_quota_error(exc: Exception) -> bool:
+        msg = str(exc).lower()
+        return any(k in msg for k in ("429", "resource_exhausted", "too many requests", "quota", "billing"))
+
     def generate_scene_image(self, scene: ScenePlan, output_path: Path) -> Path:
+        if self.settings.image_provider != "gemini" or self._image_quota_exhausted:
+            logger.info("Membuat visual grafis molekul 9:16 untuk scene %d...", scene.scene_number)
+            self._create_science_art_image(scene, output_path)
+            return output_path
+
         prompt = f"{scene.image_prompt.strip()}{VISUAL_STYLE_SUFFIX}"
         models_to_try = list(
             dict.fromkeys(
                 [
                     self.settings.gemini_image_model,
                     "gemini-3.1-flash-lite-image",
-                    "gemini-3-pro-image",
                 ]
             )
         )
-        last_exc: Exception | None = None
 
         for model_name in models_to_try:
             logger.info("Generate gambar scene %d dengan %s...", scene.scene_number, model_name)
-
-            def _call(m: str = model_name):
+            try:
                 interaction = self.client.interactions.create(
-                    model=m,
+                    model=model_name,
                     input=prompt,
                     response_format={
                         "type": "image",
@@ -142,24 +155,30 @@ class MediaGenerator:
                     },
                 )
                 if not interaction.output_image or not interaction.output_image.data:
-                    raise RuntimeError(f"Scene {scene.scene_number}: {m} tidak mengembalikan output_image.")
-                return base64.b64decode(interaction.output_image.data)
-
-            try:
-                image_bytes = _retry(_call, attempts=2, base_delay=2.0)
+                    raise RuntimeError(f"Scene {scene.scene_number}: {model_name} tidak mengembalikan output_image.")
+                image_bytes = base64.b64decode(interaction.output_image.data)
                 output_path.parent.mkdir(parents=True, exist_ok=True)
                 output_path.write_bytes(image_bytes)
                 return output_path
             except Exception as exc:  # noqa: BLE001
-                last_exc = exc
-                logger.warning("Image model %s gagal (%s), mencoba fallback...", model_name, exc)
+                logger.warning("Image model %s gagal (%s).", model_name, exc)
+                if self._is_quota_error(exc):
+                    self._image_quota_exhausted = True
+                    logger.warning(
+                        "Kuota Gemini Image Free Tier tidak tersedia (429). "
+                        "Beralih ke generator visual grafis molekul 9:16."
+                    )
+                    break
 
-        assert last_exc is not None
-        raise last_exc
+        self._create_science_art_image(scene, output_path)
+        return output_path
 
     def generate_scene_audio_gemini(
         self, scene: ScenePlan, output_path: Path
     ) -> tuple[Path, float, list[dict[str, float | str]]]:
+        if self._tts_quota_exhausted:
+            return self.generate_scene_audio_edge(scene, output_path)
+
         models_to_try = list(
             dict.fromkeys(
                 [
@@ -177,10 +196,9 @@ class MediaGenerator:
                 model_name,
                 self.settings.gemini_tts_voice,
             )
-
-            def _call(m: str = model_name):
+            try:
                 interaction = self.tts_client.interactions.create(
-                    model=m,
+                    model=model_name,
                     input=[
                         {
                             "type": "user_input",
@@ -207,11 +225,8 @@ class MediaGenerator:
                     },
                 )
                 if not interaction.output_audio or not interaction.output_audio.data:
-                    raise RuntimeError(f"Scene {scene.scene_number}: {m} tidak mengembalikan output_audio.")
-                return base64.b64decode(interaction.output_audio.data)
-
-            try:
-                wav_bytes = _retry(_call, attempts=2, base_delay=2.0)
+                    raise RuntimeError(f"Scene {scene.scene_number}: {model_name} tidak mengembalikan output_audio.")
+                wav_bytes = base64.b64decode(interaction.output_audio.data)
                 wav_path = output_path.with_suffix(".wav")
                 wav_path.parent.mkdir(parents=True, exist_ok=True)
                 wav_path.write_bytes(wav_bytes)
@@ -221,9 +236,12 @@ class MediaGenerator:
                 return wav_path, duration, timings
             except Exception as exc:  # noqa: BLE001
                 last_exc = exc
-                logger.warning("Gemini TTS %s gagal (%s), mencoba fallback...", model_name, exc)
+                logger.warning("Gemini TTS %s gagal (%s).", model_name, exc)
+                if self._is_quota_error(exc):
+                    self._tts_quota_exhausted = True
+                    break
 
-        logger.warning("Semua Gemini TTS sibuk/gagal (%s). Beralih otomatis ke Edge-TTS Bahasa Indonesia.", last_exc)
+        logger.warning("Beralih otomatis ke Edge-TTS Bahasa Indonesia (%s).", last_exc)
         return self.generate_scene_audio_edge(scene, output_path)
 
     def generate_scene_audio_edge(
@@ -306,25 +324,88 @@ class MediaGenerator:
         return results
 
     @staticmethod
-    def _create_placeholder_image(scene: ScenePlan, output_path: Path) -> None:
+    def _create_science_art_image(scene: ScenePlan, output_path: Path) -> None:
+        """Generator visual grafis molekul & orbital kimia 9:16 (bebas kuota & tajam)."""
         palettes = [
-            ((15, 32, 65), (0, 180, 216)),
-            ((35, 18, 68), (157, 78, 221)),
-            ((14, 58, 52), (46, 196, 182)),
-            ((65, 22, 32), (247, 127, 0)),
+            ((10, 20, 48), (0, 140, 190), (0, 238, 255), (255, 230, 0)),
+            ((28, 12, 58), (123, 44, 191), (224, 170, 255), (0, 245, 212)),
+            ((8, 42, 40), (16, 152, 130), (100, 255, 218), (255, 209, 102)),
+            ((52, 16, 30), (190, 56, 72), (255, 183, 3), (251, 133, 0)),
+            ((14, 28, 56), (37, 99, 235), (56, 189, 248), (163, 230, 53)),
+            ((32, 18, 50), (192, 38, 211), (244, 114, 182), (250, 204, 21)),
         ]
-        c1, c2 = palettes[(scene.scene_number - 1) % len(palettes)]
-        width, height = 768, 1376
-        img = Image.new("RGB", (width, height))
+        c_top, c_bot, accent1, accent2 = palettes[(scene.scene_number - 1) % len(palettes)]
+        width, height = 1080, 1920
+
+        img = Image.new("RGBA", (width, height))
         draw = ImageDraw.Draw(img)
         for y in range(height):
             t = y / float(height - 1)
-            r = int(c1[0] * (1 - t) + c2[0] * t)
-            g = int(c1[1] * (1 - t) + c2[1] * t)
-            b = int(c1[2] * (1 - t) + c2[2] * t)
-            draw.line([(0, y), (width, y)], fill=(r, g, b))
+            r = int(c_top[0] * (1 - t) + c_bot[0] * t)
+            g = int(c_top[1] * (1 - t) + c_bot[1] * t)
+            b = int(c_top[2] * (1 - t) + c_bot[2] * t)
+            draw.line([(0, y), (width, y)], fill=(r, g, b, 255))
+
+        # Lapisan cahaya lembut (glow orbs)
+        glow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        gdraw = ImageDraw.Draw(glow)
+        cx, cy = width // 2, int(height * 0.44)
+        gdraw.ellipse((cx - 340, cy - 340, cx + 340, cy + 340), fill=(*accent1, 65))
+        gdraw.ellipse((cx - 180, cy - 220, cx + 260, cy + 220), fill=(*accent2, 55))
+        glow = glow.filter(ImageFilter.GaussianBlur(radius=85))
+        img = Image.alpha_composite(img, glow)
+
+        # Jaringan kisi heksagonal (cincin benzena) & struktur molekul di tengah
+        overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        odraw = ImageDraw.Draw(overlay)
+
+        hex_r = 120
+        for row in range(-2, 4):
+            for col in range(-2, 4):
+                hx = int(cx + col * hex_r * 1.5 + (scene.scene_number * 25) % 80)
+                hy = int(cy + row * hex_r * math.sqrt(3) + (col % 2) * (hex_r * math.sqrt(3) / 2))
+                pts = [
+                    (hx + hex_r * math.cos(math.radians(60 * k)), hy + hex_r * math.sin(math.radians(60 * k)))
+                    for k in range(6)
+                ]
+                odraw.polygon(pts, outline=(255, 255, 255, 36), width=3)
+
+        # Cincin orbital elektron
+        for idx, (rx, ry, ang) in enumerate([(330, 145, 25), (330, 145, -35), (270, 270, 0)]):
+            pts = []
+            for deg in range(0, 365, 5):
+                rad = math.radians(deg)
+                x0 = rx * math.cos(rad)
+                y0 = ry * math.sin(rad)
+                ar = math.radians(ang + scene.scene_number * 18)
+                xr = cx + x0 * math.cos(ar) - y0 * math.sin(ar)
+                yr = cy + x0 * math.sin(ar) + y0 * math.cos(ar)
+                pts.append((xr, yr))
+            odraw.line(pts, fill=(*accent1, 145 if idx < 2 else 95), width=5)
+
+        # Molekul pusat & atom terikat
+        atom_offsets = [
+            (0, 0, 74, accent2),
+            (-215, -130, 46, accent1),
+            (220, -110, 52, (255, 255, 255)),
+            (-165, 195, 42, (255, 255, 255)),
+            (195, 180, 48, accent1),
+        ]
+        for dx, dy, _, _ in atom_offsets[1:]:
+            odraw.line([(cx, cy), (cx + dx, cy + dy)], fill=(255, 255, 255, 185), width=10)
+        for dx, dy, r_atom, color in atom_offsets:
+            ax, ay = cx + dx, cy + dy
+            odraw.ellipse((ax - r_atom, ay - r_atom, ax + r_atom, ay + r_atom), fill=(*color, 235), outline=(255, 255, 255, 240), width=5)
+            # Highlight mengkilap pada bola atom
+            odraw.ellipse((ax - r_atom * 0.55, ay - r_atom * 0.55, ax - r_atom * 0.1, ay - r_atom * 0.1), fill=(255, 255, 255, 190))
+
+        img = Image.alpha_composite(img, overlay).convert("RGB")
         output_path.parent.mkdir(parents=True, exist_ok=True)
         img.save(output_path, format="PNG")
+
+    @staticmethod
+    def _create_placeholder_image(scene: ScenePlan, output_path: Path) -> None:
+        MediaGenerator._create_science_art_image(scene, output_path)
 
     @staticmethod
     def _create_placeholder_audio(

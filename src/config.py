@@ -21,12 +21,14 @@ class Settings:
 
     # Gemini API
     gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
-    gemini_text_model: str = os.getenv("GEMINI_TEXT_MODEL", "gemini-4-hydrogen")
-    gemini_image_model: str = os.getenv("GEMINI_IMAGE_MODEL", "gemini-nano-banana-2.1")
-    gemini_tts_model: str = os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-lite-tts")
+    gemini_text_model: str = os.getenv("GEMINI_TEXT_MODEL") or "gemini-3.5-flash-lite"
+    gemini_image_model: str = os.getenv("GEMINI_IMAGE_MODEL") or "gemini-nano-banana-2.1"
+    gemini_tts_model: str = os.getenv("GEMINI_TTS_MODEL") or "gemini-3.8-flash-lite-tts"
 
-    # TTS
-    tts_provider: str = os.getenv("TTS_PROVIDER", "gemini").strip().lower()
+    # TTS & Visual Provider
+    # Pilihan image_provider: "procedural" (gratis, instan, grafis molekul 9:16) atau "gemini" (butuh billing AI Studio)
+    image_provider: str = (os.getenv("IMAGE_PROVIDER") or "procedural").strip().lower()
+    tts_provider: str = (os.getenv("TTS_PROVIDER") or "edge").strip().lower()
     gemini_tts_voice: str = os.getenv("GEMINI_TTS_VOICE", "Puck")
     edge_tts_voice: str = os.getenv("EDGE_TTS_VOICE", "id-ID-ArdiNeural")
 
@@ -65,10 +67,11 @@ def load_settings() -> Settings:
     load_dotenv(PROJECT_ROOT / ".env", override=False)
     return Settings(
         gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
-        gemini_text_model=os.getenv("GEMINI_TEXT_MODEL") or "gemini-4-hydrogen",
+        gemini_text_model=os.getenv("GEMINI_TEXT_MODEL") or "gemini-3.5-flash-lite",
         gemini_image_model=os.getenv("GEMINI_IMAGE_MODEL") or "gemini-nano-banana-2.1",
         gemini_tts_model=os.getenv("GEMINI_TTS_MODEL") or "gemini-3.8-flash-lite-tts",
-        tts_provider=(os.getenv("TTS_PROVIDER") or "gemini").strip().lower(),
+        image_provider=(os.getenv("IMAGE_PROVIDER") or "procedural").strip().lower(),
+        tts_provider=(os.getenv("TTS_PROVIDER") or "edge").strip().lower(),
         gemini_tts_voice=os.getenv("GEMINI_TTS_VOICE") or "Puck",
         edge_tts_voice=os.getenv("EDGE_TTS_VOICE") or "id-ID-ArdiNeural",
         tiktok_client_key=os.getenv("TIKTOK_CLIENT_KEY", ""),
