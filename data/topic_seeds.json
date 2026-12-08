@@ -1,0 +1,136 @@
+{
+  "categories": [
+    "kimia_makanan",
+    "kimia_skincare",
+    "kimia_rumah_tangga",
+    "fakta_unsur_unik",
+    "mitos_vs_fakta"
+  ],
+  "seeds": [
+    {
+      "category": "kimia_makanan",
+      "topic": "Kenapa bawang merah bikin mata perih dan cara kimia menghentikannya",
+      "angle": "Gas syn-propanethial-S-oxide yang bereaksi dengan air mata jadi asam sulfat encer"
+    },
+    {
+      "category": "kimia_skincare",
+      "topic": "Kenapa Vitamin C di skincare tidak boleh disimpan di botol bening",
+      "angle": "Oksidasi asam askorbat oleh cahaya dan oksigen menjadi dehydroascorbic acid yang menguning"
+    },
+    {
+      "category": "kimia_rumah_tangga",
+      "topic": "Bahaya fatal mencampur pemutih baju dengan pembersih toilet atau cuka",
+      "angle": "Natrium hipoklorit + asam menghasilkan gas klorin (Cl2) yang beracun bagi paru-paru"
+    },
+    {
+      "category": "fakta_unsur_unik",
+      "topic": "Logam Galium yang langsung meleleh cuma ditaruh di telapak tangan",
+      "angle": "Titik leleh galium 29,76°C di bawah suhu tubuh manusia 37°C"
+    },
+    {
+      "category": "mitos_vs_fakta",
+      "topic": "Benarkah air panas lebih cepat membeku daripada air dingin? (Efek Mpemba)",
+      "angle": "Penjelasan ilmiah penguapan, konveksi, dan gas terlarut di balik fenomena unik ini"
+    },
+    {
+      "category": "kimia_makanan",
+      "topic": "Rahasia kimia kenapa daging panggang dan roti bakar baunya super wangi",
+      "angle": "Reaksi Maillard antara asam amino dan gula pereduksi di suhu 140-165°C"
+    },
+    {
+      "category": "kimia_skincare",
+      "topic": "Bagaimana sunscreen kimia dan sunscreen fisik melindungi kulit dari UV",
+      "angle": "Perbedaan penyerapan energi UV menjadi panas vs pemantulan & penyerapan oleh ZnO/TiO2"
+    },
+    {
+      "category": "kimia_rumah_tangga",
+      "topic": "Kenapa sabun bisa menghancurkan minyak dan virus padahal air biasa tidak bisa",
+      "angle": "Molekul surfaktan punya kepala hidrofilik dan ekor hidrofobik yang membentuk misel"
+    },
+    {
+      "category": "fakta_unsur_unik",
+      "topic": "Kenapa emas tidak pernah berkarat meski terpendam ribuan tahun di laut",
+      "angle": "Konfigurasi elektron dan efek relativistik membuat emas sangat inert terhadap oksigen"
+    },
+    {
+      "category": "mitos_vs_fakta",
+      "topic": "Mitos atau fakta: MSG bikin bodoh? Ini kata ilmu kimia",
+      "angle": "Monosodium glutamat adalah garam natrium dari asam glutamat yang juga alami ada di tomat dan keju"
+    },
+    {
+      "category": "kimia_makanan",
+      "topic": "Kenapa apel yang sudah dipotong cepat berubah jadi cokelat dan trik lemonnya",
+      "angle": "Enzim polifenol oksidase mengoksidasi fenol; asam sitrat menurunkan pH dan menghambatnya"
+    },
+    {
+      "category": "kimia_skincare",
+      "topic": "Kenapa Niacinamide jadi bahan favorit sejuta umat di skincare",
+      "angle": "Bentuk aktif vitamin B3 yang larut air, stabil, dan membantu sintesis ceramide kulit"
+    },
+    {
+      "category": "kimia_rumah_tangga",
+      "topic": "Kenapa baking soda ampuh menghilangkan bau kulkas",
+      "angle": "Natrium bikarbonat bersifat amfoter sehingga menetralkan molekul bau asam maupun basa"
+    },
+    {
+      "category": "fakta_unsur_unik",
+      "topic": "Kenapa balon helium bisa terbang tinggi dan bikin suara jadi cempreng",
+      "angle": "Massa jenis helium jauh lebih ringan dari udara dan kecepatan bunyi di helium hampir 3x lebih cepat"
+    },
+    {
+      "category": "mitos_vs_fakta",
+      "topic": "Apakah air alkali benar-benar mengubah pH darah tubuh kita?",
+      "angle": "Sistem buffer bikarbonat darah dan ginjal menjaga pH darah ketat di 7,35-7,45"
+    },
+    {
+      "category": "kimia_makanan",
+      "topic": "Kenapa cabai terasa panas terbakar padahal suhunya dingin",
+      "angle": "Molekul kapsaisin menipu reseptor panas TRPV1 di lidah dan larut dalam lemak susu, bukan air"
+    },
+    {
+      "category": "kimia_skincare",
+      "topic": "Kenapa Hyaluronic Acid bisa menahan air sampai ratusan kali beratnya",
+      "angle": "Polimer polisakarida bermuatan negatif yang membentuk ikatan hidrogen sangat banyak dengan air"
+    },
+    {
+      "category": "kimia_rumah_tangga",
+      "topic": "Kenapa sendok perak lama-lama menghitam dan cara kilap lagi pakai aluminium foil",
+      "angle": "Reaksi redoks mengubah perak sulfida (Ag2S) kembali menjadi perak murni lewat transfer elektron"
+    },
+    {
+      "category": "fakta_unsur_unik",
+      "topic": "Intan dan isi pensil terbuat dari unsur yang sama persis: Karbon!",
+      "angle": "Perbedaan struktur kristal tetrahedral 3D (sp3) vs lembaran heksagonal berlapis (sp2)"
+    },
+    {
+      "category": "mitos_vs_fakta",
+      "topic": "Kenapa bau tanah setelah hujan (petrichor) terasa menenangkan",
+      "angle": "Molekul geosmin dari bakteri tanah yang terangkat aerosol tetesan hujan"
+    },
+    {
+      "category": "kimia_makanan",
+      "topic": "Kenapa kopi bisa bikin kita tidak ngantuk menurut ilmu kimia otak",
+      "angle": "Struktur molekul kafein mirip adenosin sehingga memblokir reseptor kantuk di otak"
+    },
+    {
+      "category": "kimia_skincare",
+      "topic": "Bedanya AHA dan BHA di exfoliating toner dari sisi kelarutan kimianya",
+      "angle": "AHA larut air bekerja di permukaan kulit; BHA (asam salisilat) larut minyak menembus pori"
+    },
+    {
+      "category": "kimia_rumah_tangga",
+      "topic": "Bagaimana panci anti-lengket (Teflon) membuat telur tidak menempel",
+      "angle": "Ikatan karbon-fluorin (C-F) pada PTFE sangat kuat dengan energi permukaan super rendah"
+    },
+    {
+      "category": "fakta_unsur_unik",
+      "topic": "Kenapa kembang api bisa punya warna merah, hijau, dan biru yang beda-beda",
+      "angle": "Eksitasi elektron garam logam: Stronsium (merah), Barium (hijau), Tembaga (biru), Natrium (kuning)"
+    },
+    {
+      "category": "mitos_vs_fakta",
+      "topic": "Kenapa parfum wangi di botol tapi beda aromanya saat disemprot ke kulit",
+      "angle": "Penguapan top/middle/base notes dan interaksi senyawa volatil dengan pH serta sebum kulit"
+    }
+  ]
+}
