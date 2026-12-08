@@ -84,11 +84,15 @@ def _write_github_step_summary(
     if not summary_path:
         return
 
-    status_text = (
-        f"Terkirim ke TikTok Draft/Inbox (`publish_id`: `{upload_result['publish_id']}`, status: `{upload_result['status']}`)"
-        if upload_result
-        else "Video selesai dibuat (upload TikTok dilewati)"
-    )
+    if upload_result:
+        mode_label = (
+            "Auto-Publish Langsung (Direct Post)"
+            if upload_result.get("mode") == "direct"
+            else "Terkirim ke TikTok Draft/Inbox"
+        )
+        status_text = f"{mode_label} (`publish_id`: `{upload_result['publish_id']}`, status: `{upload_result['status']}`)"
+    else:
+        status_text = "Video selesai dibuat (upload TikTok dilewati)"
     lines = [
         f"## Video Kimia Harian Siap: {script.title}",
         "",
@@ -157,11 +161,14 @@ def run_daily_pipeline(
     final_status = "dry_run" if dry_run else "generated_only"
     if not skip_upload and not dry_run:
         uploader = TikTokDraftUploader(settings)
-        upload_result = uploader.upload_video_to_inbox(output_mp4)
-        final_status = str(upload_result.get("status", "uploaded_draft"))
-        logger.info(
-            "Video berhasil masuk ke TikTok Draft/Inbox! Buka notifikasi aplikasi TikTok Anda untuk 1-klik Publish."
-        )
+        upload_result = uploader.upload_video(output_mp4, caption=script.formatted_caption())
+        final_status = str(upload_result.get("status", "uploaded"))
+        if upload_result.get("mode") == "direct":
+            logger.info("Video berhasil AUTO-PUBLISH langsung ke profil TikTok via Direct Post!")
+        else:
+            logger.info(
+                "Video berhasil masuk ke TikTok Draft/Inbox! Buka notifikasi aplikasi TikTok Anda untuk 1-klik Publish."
+            )
     else:
         logger.info("Upload TikTok dilewati. File video tersedia di: %s", output_mp4)
 

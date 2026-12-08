@@ -35,9 +35,13 @@ class Settings:
     # TikTok Content Posting API v2
     tiktok_client_key: str = os.getenv("TIKTOK_CLIENT_KEY", "")
     tiktok_client_secret: str = os.getenv("TIKTOK_CLIENT_SECRET", "")
-    tiktok_redirect_uri: str = os.getenv("TIKTOK_REDIRECT_URI", "http://localhost:8765/callback")
+    tiktok_redirect_uri: str = os.getenv("TIKTOK_REDIRECT_URI") or "http://localhost:8765/callback"
     tiktok_refresh_token: str = os.getenv("TIKTOK_REFRESH_TOKEN", "")
     tiktok_access_token: str = os.getenv("TIKTOK_ACCESS_TOKEN", "")
+    # Pilihan: "inbox" (Draft, langsung jalan) atau "direct" (100% auto-publish setelah Audit TikTok)
+    tiktok_upload_mode: str = (os.getenv("TIKTOK_UPLOAD_MODE") or "inbox").strip().lower()
+    # Pilihan: PUBLIC_TO_EVERYONE, MUTUAL_FOLLOW_FRIENDS, FOLLOWER_OF_CREATOR, SELF_ONLY
+    tiktok_privacy_level: str = (os.getenv("TIKTOK_PRIVACY_LEVEL") or "PUBLIC_TO_EVERYONE").strip().upper()
 
     # Video specs (TikTok 9:16 vertical)
     video_width: int = 1080
@@ -79,6 +83,8 @@ def load_settings() -> Settings:
         tiktok_redirect_uri=os.getenv("TIKTOK_REDIRECT_URI") or "http://localhost:8765/callback",
         tiktok_refresh_token=os.getenv("TIKTOK_REFRESH_TOKEN", ""),
         tiktok_access_token=os.getenv("TIKTOK_ACCESS_TOKEN", ""),
+        tiktok_upload_mode=(os.getenv("TIKTOK_UPLOAD_MODE") or "inbox").strip().lower(),
+        tiktok_privacy_level=(os.getenv("TIKTOK_PRIVACY_LEVEL") or "PUBLIC_TO_EVERYONE").strip().upper(),
         target_scenes=int(os.getenv("TARGET_SCENES") or "6"),
         bgm_path=os.getenv("BGM_PATH", ""),
         bgm_volume=float(os.getenv("BGM_VOLUME") or "0.10"),

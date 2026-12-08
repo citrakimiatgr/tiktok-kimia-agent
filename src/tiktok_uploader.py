@@ -17,6 +17,8 @@ logger = logging.getLogger(__name__)
 
 TIKTOK_AUTH_URL = "https://www.tiktok.com/v2/auth/authorize/"
 TIKTOK_TOKEN_URL = "https://open.tiktokapis.com/v2/oauth/token/"
+TIKTOK_CREATOR_INFO_URL = "https://open.tiktokapis.com/v2/post/publish/creator_info/query/"
+TIKTOK_DIRECT_INIT_URL = "https://open.tiktokapis.com/v2/post/publish/video/init/"
 TIKTOK_INBOX_INIT_URL = "https://open.tiktokapis.com/v2/post/publish/inbox/video/init/"
 TIKTOK_STATUS_URL = "https://open.tiktokapis.com/v2/post/publish/status/fetch/"
 
@@ -194,6 +196,128 @@ class TikTokDraftUploader:
         logger.warning("Polling selesai setelah %d detik dengan status terakhir: %s", max_wait_sec, last_status)
         return last_status
 
+    def _query_creator_info(self, access_token: str) -> dict:
+        """Memanggil creator_info/query (wajib sebelum Direct Post sesuai aturan TikTok API v2)."""
+        resp = requests.post(
+            TIKTOK_CREATOR_INFO_URL,
+            headers={
+                "Authorization": f"Bearer {access_token}",
+                "Content-Type": "application/json; charset=UTF-8",
+            },
+            timeout=self.timeout_sec,
+        )
+        resp.raise_for_status()
+        body = resp.json()
+        err = body.get("error", {})
+        if err.get("code") not in (None, "", "ok"):
+            raise RuntimeError(f"TikTok creator_info gagal: {err}")
+        return body.get("data", {})
+
+    def _init_direct_post(
+        self,
+        access_token: str,
+        *,
+        caption: str,
+        privacy_level: str,
+        video_size: int,
+        chunk_size: int,
+        total_chunk_count: int,
+    ) -> tuple[str, str]:
+        creator = self._query_creator_info(access_token)
+        allowed_privacy = creator.get("privacy_level_options", [])
+        chosen_privacy = privacy_level
+        if allowed_privacy and chosen_privacy not in allowed_privacy:
+            chosen_privacy = "SELF_ONLY" if "SELF_ONLY" in allowed_privacy else allowed_privacy[0]
+            logger.warning(
+                "Privacy level %s tidak tersedia di creator_info (%s); menggunakan %s.",
+                privacy_level,
+                allowed_privacy,
+                chosen_privacy,
+            )
+
+        resp = requests.post(
+            TIKTOK_DIRECT_INIT_URL,
+            headers={
+                "Authorization": f"Bearer {access_token}",
+                "Content-Type": "application/json; charset=UTF-8",
+            },
+            json={
+                "post_info": {
+                    "title": caption.strip()[:2200],
+                    "privacy_level": chosen_privacy,
+                    "disable_duet": bool(creator.get("duet_disabled", False)),
+                    "disable_comment": bool(creator.get("comment_disabled", False)),
+                    "disable_stitch": bool(creator.get("stitch_disabled", False)),
+                },
+                "source_info": {
+                    "source": "FILE_UPLOAD",
+                    "video_size": video_size,
+                    "chunk_size": chunk_size,
+                    "total_chunk_count": total_chunk_count,
+                },
+            },
+            timeout=self.timeout_sec,
+        )
+        resp.raise_for_status()
+        body = resp.json()
+        err = body.get("error", {})
+        if err.get("code") not in (None, "", "ok"):
+            raise RuntimeError(f"TikTok Direct Post ditolak: {err}")
+
+        data = body.get("data", {})
+        publish_id = data.get("publish_id")
+        upload_url = data.get("upload_url")
+        if not publish_id or not upload_url:
+            raise RuntimeError(f"Respons TikTok Direct Post init tidak lengkap: {body}")
+        return publish_id, upload_url
+
+    def upload_video_direct(self, video_path: Path, caption: str) -> dict[str, str | int]:
+        """Auto-publish langsung ke profil TikTok via Direct Post API v2 (scope: video.publish)."""
+        if not video_path.exists():
+            raise FileNotFoundError(f"File video tidak ditemukan: {video_path}")
+
+        self.settings.validate_for_tiktok_upload()
+        video_size = video_path.stat().st_size
+        chunk_size, ranges = calculate_chunks(video_size)
+
+        access_token, _ = self.refresh_access_token()
+        publish_id, upload_url = self._init_direct_post(
+            access_token=access_token,
+            caption=caption,
+            privacy_level=self.settings.tiktok_privacy_level,
+            video_size=video_size,
+            chunk_size=chunk_size,
+            total_chunk_count=len(ranges),
+        )
+        self._upload_chunks(video_path, upload_url, video_size, ranges)
+        final_status = self._poll_status(access_token, publish_id)
+
+        return {
+            "mode": "direct",
+            "publish_id": publish_id,
+            "status": final_status,
+            "video_size": video_size,
+        }
+
+    def upload_video(self, video_path: Path, caption: str = "") -> dict[str, str | int]:
+        """Mengunggah video sesuai TIKTOK_UPLOAD_MODE (`direct` atau `inbox`), dengan fallback aman ke `inbox`."""
+        if self.settings.tiktok_upload_mode == "direct":
+            try:
+                logger.info(
+                    "Mengunggah video via TikTok Direct Post (privacy=%s)...",
+                    self.settings.tiktok_privacy_level,
+                )
+                return self.upload_video_direct(video_path, caption=caption)
+            except Exception as exc:  # noqa: BLE001
+                logger.warning(
+                    "Direct Post gagal (%s). Fallback otomatis ke mode Inbox/Draft agar jadwal harian tetap jalan.",
+                    exc,
+                )
+
+        result = self.upload_video_to_inbox(video_path)
+        result["mode"] = "inbox"
+        return result
+
     def upload_video_to_inbox(self, video_path: Path) -> dict[str, str | int]:
         """Menjalankan alur lengkap upload video MP4 ke TikTok Inbox (Draft)."""
         if not video_path.exists():
@@ -236,7 +360,7 @@ def run_interactive_oauth_setup(settings: Settings) -> None:
     params = urllib.parse.urlencode(
         {
             "client_key": settings.tiktok_client_key,
-            "scope": "user.info.basic,video.upload",
+            "scope": "user.info.basic,video.upload,video.publish",
             "response_type": "code",
             "redirect_uri": settings.tiktok_redirect_uri,
             "state": state,
