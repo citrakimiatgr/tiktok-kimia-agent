@@ -58,20 +58,42 @@ class ChemistryScriptAgent:
         prompt: str,
         response_model: type[T],
     ) -> T:
-        interaction = self.client.interactions.create(
-            model=self.settings.gemini_text_model,
-            system_instruction=system_instruction,
-            input=prompt,
-            response_format={
-                "type": "text",
-                "mime_type": "application/json",
-                "schema": response_model.model_json_schema(),
-            },
-        )
-        raw_text = interaction.output_text
-        if not raw_text:
-            raise RuntimeError("Gemini mengembalikan output kosong saat membuat structured output.")
-        return response_model.model_validate_json(raw_text)
+        fallback_chain = [
+            self.settings.gemini_text_model,
+            "gemini-4-argon",
+            "gemini-3.5-flash-lite",
+        ]
+        # Hilangkan duplikat sambil mempertahankan urutan prioritas
+        models_to_try = list(dict.fromkeys(m for m in fallback_chain if m))
+        last_exc: Exception | None = None
+
+        for model_name in models_to_try:
+            try:
+                logger.info("Memanggil Gemini text model: %s", model_name)
+                interaction = self.client.interactions.create(
+                    model=model_name,
+                    system_instruction=system_instruction,
+                    input=prompt,
+                    response_format={
+                        "type": "text",
+                        "mime_type": "application/json",
+                        "schema": response_model.model_json_schema(),
+                    },
+                )
+                raw_text = interaction.output_text
+                if not raw_text:
+                    raise RuntimeError(f"Model {model_name} mengembalikan output kosong.")
+                return response_model.model_validate_json(raw_text)
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                logger.warning(
+                    "Model %s gagal (%s). Mencoba model cadangan berikutnya...",
+                    model_name,
+                    exc,
+                )
+
+        assert last_exc is not None
+        raise last_exc
 
     def brainstorm_fresh_topic(self, category: str, used_topics: list[str]) -> TopicCandidate:
         """Menghasilkan 1 topik kimia baru yang belum pernah dibahas sebelumnya."""

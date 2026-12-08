@@ -117,77 +117,114 @@ class MediaGenerator:
 
     def generate_scene_image(self, scene: ScenePlan, output_path: Path) -> Path:
         prompt = f"{scene.image_prompt.strip()}{VISUAL_STYLE_SUFFIX}"
-        logger.info("Generate gambar scene %d dengan %s...", scene.scene_number, self.settings.gemini_image_model)
-
-        def _call():
-            interaction = self.client.interactions.create(
-                model=self.settings.gemini_image_model,
-                input=prompt,
-                response_format={
-                    "type": "image",
-                    "aspect_ratio": "9:16",
-                    "image_size": "1K",
-                },
+        models_to_try = list(
+            dict.fromkeys(
+                [
+                    self.settings.gemini_image_model,
+                    "gemini-3.1-flash-lite-image",
+                    "gemini-3-pro-image",
+                ]
             )
-            if not interaction.output_image or not interaction.output_image.data:
-                raise RuntimeError(f"Scene {scene.scene_number}: Gemini tidak mengembalikan output_image.")
-            return base64.b64decode(interaction.output_image.data)
+        )
+        last_exc: Exception | None = None
 
-        image_bytes = _retry(_call)
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_bytes(image_bytes)
-        return output_path
+        for model_name in models_to_try:
+            logger.info("Generate gambar scene %d dengan %s...", scene.scene_number, model_name)
+
+            def _call(m: str = model_name):
+                interaction = self.client.interactions.create(
+                    model=m,
+                    input=prompt,
+                    response_format={
+                        "type": "image",
+                        "aspect_ratio": "9:16",
+                        "image_size": "1K",
+                    },
+                )
+                if not interaction.output_image or not interaction.output_image.data:
+                    raise RuntimeError(f"Scene {scene.scene_number}: {m} tidak mengembalikan output_image.")
+                return base64.b64decode(interaction.output_image.data)
+
+            try:
+                image_bytes = _retry(_call, attempts=2, base_delay=2.0)
+                output_path.parent.mkdir(parents=True, exist_ok=True)
+                output_path.write_bytes(image_bytes)
+                return output_path
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                logger.warning("Image model %s gagal (%s), mencoba fallback...", model_name, exc)
+
+        assert last_exc is not None
+        raise last_exc
 
     def generate_scene_audio_gemini(
         self, scene: ScenePlan, output_path: Path
     ) -> tuple[Path, float, list[dict[str, float | str]]]:
-        logger.info(
-            "Generate voiceover scene %d dengan %s (voice=%s)...",
-            scene.scene_number,
-            self.settings.gemini_tts_model,
-            self.settings.gemini_tts_voice,
-        )
-
-        def _call():
-            interaction = self.tts_client.interactions.create(
-                model=self.settings.gemini_tts_model,
-                input=[
-                    {
-                        "type": "user_input",
-                        "content": [
-                            {
-                                "type": "text",
-                                "text": scene.narration,
-                                "annotations": [
-                                    {
-                                        "type": "speech_metadata",
-                                        "style": (
-                                            "energetic, friendly, articulate Indonesian science educator "
-                                            "for short-form TikTok video, natural conversational intonation"
-                                        ),
-                                    }
-                                ],
-                            }
-                        ],
-                    }
-                ],
-                response_format={"type": "audio"},
-                generation_config={
-                    "speech_config": [{"voice": self.settings.gemini_tts_voice}],
-                },
+        models_to_try = list(
+            dict.fromkeys(
+                [
+                    self.settings.gemini_tts_model,
+                    "gemini-3.8-flash-tts",
+                ]
             )
-            if not interaction.output_audio or not interaction.output_audio.data:
-                raise RuntimeError(f"Scene {scene.scene_number}: Gemini tidak mengembalikan output_audio.")
-            return base64.b64decode(interaction.output_audio.data)
+        )
+        last_exc: Exception | None = None
 
-        wav_bytes = _retry(_call)
-        wav_path = output_path.with_suffix(".wav")
-        wav_path.parent.mkdir(parents=True, exist_ok=True)
-        wav_path.write_bytes(wav_bytes)
+        for model_name in models_to_try:
+            logger.info(
+                "Generate voiceover scene %d dengan %s (voice=%s)...",
+                scene.scene_number,
+                model_name,
+                self.settings.gemini_tts_voice,
+            )
 
-        duration = measure_audio_duration(wav_path)
-        timings = estimate_word_timings(scene.narration, duration)
-        return wav_path, duration, timings
+            def _call(m: str = model_name):
+                interaction = self.tts_client.interactions.create(
+                    model=m,
+                    input=[
+                        {
+                            "type": "user_input",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": scene.narration,
+                                    "annotations": [
+                                        {
+                                            "type": "speech_metadata",
+                                            "style": (
+                                                "energetic, friendly, articulate Indonesian science educator "
+                                                "for short-form TikTok video, natural conversational intonation"
+                                            ),
+                                        }
+                                    ],
+                                }
+                            ],
+                        }
+                    ],
+                    response_format={"type": "audio"},
+                    generation_config={
+                        "speech_config": [{"voice": self.settings.gemini_tts_voice}],
+                    },
+                )
+                if not interaction.output_audio or not interaction.output_audio.data:
+                    raise RuntimeError(f"Scene {scene.scene_number}: {m} tidak mengembalikan output_audio.")
+                return base64.b64decode(interaction.output_audio.data)
+
+            try:
+                wav_bytes = _retry(_call, attempts=2, base_delay=2.0)
+                wav_path = output_path.with_suffix(".wav")
+                wav_path.parent.mkdir(parents=True, exist_ok=True)
+                wav_path.write_bytes(wav_bytes)
+
+                duration = measure_audio_duration(wav_path)
+                timings = estimate_word_timings(scene.narration, duration)
+                return wav_path, duration, timings
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                logger.warning("Gemini TTS %s gagal (%s), mencoba fallback...", model_name, exc)
+
+        logger.warning("Semua Gemini TTS sibuk/gagal (%s). Beralih otomatis ke Edge-TTS Bahasa Indonesia.", last_exc)
+        return self.generate_scene_audio_edge(scene, output_path)
 
     def generate_scene_audio_edge(
         self, scene: ScenePlan, output_path: Path
