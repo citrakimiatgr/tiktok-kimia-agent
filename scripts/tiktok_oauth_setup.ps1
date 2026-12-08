@@ -41,7 +41,7 @@ $rng.GetBytes($stateBytes)
 $state = ([System.BitConverter]::ToString($stateBytes) -replace "-", "").ToLowerInvariant()
 
 $encodedRedirect = [System.Uri]::EscapeDataString($RedirectUri)
-$scope = [System.Uri]::EscapeDataString("user.info.basic,video.upload")
+$scope = [System.Uri]::EscapeDataString("user.info.basic,video.upload,video.publish")
 $authUrl = "https://www.tiktok.com/v2/auth/authorize/?client_key=$ClientKey&scope=$scope&response_type=code&redirect_uri=$encodedRedirect&state=$state&code_challenge=$codeChallenge&code_challenge_method=S256"
 
 # Jalankan local HTTP listener pada http://localhost:8765/
