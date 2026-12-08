@@ -1,0 +1,89 @@
+name: Daily TikTok Kimia Agent
+
+on:
+  schedule:
+    # Jalan otomatis setiap hari pukul 16:00 WIB (09:00 UTC)
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      custom_topic:
+        description: "Topik kimia kustom (kosongkan untuk rotasi otomatis harian)"
+        required: false
+        default: ""
+      skip_upload:
+        description: "Buat video saja tanpa upload ke TikTok Draft"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  produce-and-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg dan font subtitle (DejaVu Sans)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependensi Python
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Jalankan AI Agent Video Kimia Harian
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'gemini' }}
+          GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE || 'Puck' }}
+          EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'id-ID-ArdiNeural' }}
+          TARGET_SCENES: ${{ vars.TARGET_SCENES || '6' }}
+          CUSTOM_TOPIC: ${{ inputs.custom_topic }}
+          SKIP_UPLOAD: ${{ inputs.skip_upload }}
+        run: |
+          ARGS=()
+          if [ -n "$CUSTOM_TOPIC" ]; then
+            ARGS+=(--topic "$CUSTOM_TOPIC")
+          fi
+          if [ "$SKIP_UPLOAD" = "true" ]; then
+            ARGS+=(--skip-upload)
+          fi
+          python -m src.main "${ARGS[@]}"
+
+      - name: Simpan video & caption sebagai backup Artifact (14 hari)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-kimia-output-${{ github.run_number }}
+          path: |
+            output/*/*.mp4
+            output/*/caption.txt
+            output/*/script.json
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Simpan riwayat topik (data/history.json) agar tidak duplikat
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update chemistry video history [skip ci]"
+            git push
+          fi
