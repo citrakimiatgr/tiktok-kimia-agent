@@ -7,7 +7,7 @@ Pipeline otomasi harian end-to-end berbasis **Python + Gemini API + FFmpeg + Tik
 ## Arsitektur Alur Kerja Harian
 
 ```text
-Cron Harian (16:00 WIB / GitHub Actions)
+Cron Harian (10:00 WIB / GitHub Actions)
   │
   ▼
 1. Topic Manager (data/topic_seeds.json + data/history.json)
@@ -95,7 +95,7 @@ Browser akan terbuka untuk login TikTok dan menyetujui izin `video.upload`. Sete
    - `GEMINI_TTS_VOICE` = `Puck` / `Kore` / `Zephyr`
    - `TARGET_SCENES` = `6`
 4. Selesai! Workflow di [daily_tiktok_kimia.yml](.github/workflows/daily_tiktok_kimia.yml) akan:
-   - Berjalan otomatis **setiap hari pukul 16:00 WIB** (`0 9 * * *` UTC).
+   - Berjalan otomatis **setiap hari pukul 10:00 WIB** (`0 3 * * *` UTC).
    - Bisa dijalankan kapan saja secara manual lewat menu **Actions → Daily TikTok Kimia Agent → Run workflow** (bahkan bisa isi topik kustom!).
    - Otomatis memperbarui `data/history.json` agar topik tidak pernah terulang.
    - Menampilkan **Caption & Hashtag siap salin** di halaman *Job Summary* serta menyimpan file MP4 cadangan selama 14 hari.
