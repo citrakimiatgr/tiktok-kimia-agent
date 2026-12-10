@@ -2,8 +2,8 @@ name: Daily TikTok Kimia Agent
 
 on:
   schedule:
-    # Jalan otomatis setiap hari pukul 16:00 WIB (09:00 UTC)
-    - cron: "0 9 * * *"
+    # Jalan otomatis setiap hari pukul 10:00 WIB (03:00 UTC)
+    - cron: "0 3 * * *"
   workflow_dispatch:
     inputs:
       custom_topic:
