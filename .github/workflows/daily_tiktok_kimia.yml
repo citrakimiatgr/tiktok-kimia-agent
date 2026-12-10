@@ -47,10 +47,12 @@ jobs:
       - name: Jalankan AI Agent Video Kimia Harian
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          ZERNIO_TIKTOK_ACCOUNT_ID: ${{ vars.ZERNIO_TIKTOK_ACCOUNT_ID || '' }}
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
-          TIKTOK_UPLOAD_MODE: ${{ vars.TIKTOK_UPLOAD_MODE || 'inbox' }}
+          TIKTOK_UPLOAD_MODE: ${{ vars.TIKTOK_UPLOAD_MODE || 'zernio' }}
           TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL || 'PUBLIC_TO_EVERYONE' }}
           IMAGE_PROVIDER: ${{ vars.IMAGE_PROVIDER || 'procedural' }}
           TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'edge' }}
