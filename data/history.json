@@ -1,5 +1,5 @@
 {
-  "last_category_index": 1,
+  "last_category_index": 2,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -20,6 +20,16 @@
       "video_path": "output/2026-12-08_misteri-vitamin-c-kuning/2026-12-08_misteri-vitamin-c-kuning.mp4",
       "publish_id": "v_inbox_file~v2.7716873306108020788",
       "status": "SEND_TO_USER_INBOX"
+    },
+    {
+      "date_utc": "2026-12-10T03:22:41.985309+00:00",
+      "category": "kimia_rumah_tangga",
+      "topic": "Bahaya fatal mencampur pemutih baju dengan pembersih toilet atau cuka",
+      "title": "Jangan Campur Pemutih!",
+      "caption": "Jangan pernah campur pemutih dengan cuka atau pembersih toilet ya guys! Efeknya bisa bikin sesak napas. Share video ini untuk selamatkan nyawa orang lain! #kimia #faktaunik #edukasi #sains #tipsrumahtangga #belajar\n\n#kimia #faktaunik #edukasi #sains #tipsrumahtangga #belajar",
+      "video_path": "output/2026-12-10_jangan-campur-pemutih/2026-12-10_jangan-campur-pemutih.mp4",
+      "publish_id": "6b1a1affde1ccfc6364d78b3",
+      "status": "publishing"
     }
   ]
 }
