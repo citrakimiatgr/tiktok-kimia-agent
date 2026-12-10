@@ -38,10 +38,14 @@ class Settings:
     tiktok_redirect_uri: str = os.getenv("TIKTOK_REDIRECT_URI") or "http://localhost:8765/callback"
     tiktok_refresh_token: str = os.getenv("TIKTOK_REFRESH_TOKEN", "")
     tiktok_access_token: str = os.getenv("TIKTOK_ACCESS_TOKEN", "")
-    # Pilihan: "inbox" (Draft, langsung jalan) atau "direct" (100% auto-publish setelah Audit TikTok)
-    tiktok_upload_mode: str = (os.getenv("TIKTOK_UPLOAD_MODE") or "inbox").strip().lower()
+    # Pilihan: "zernio" (auto-publish PUBLIK via Zernio), "direct" (TikTok Direct Post), atau "inbox" (Draft)
+    tiktok_upload_mode: str = (os.getenv("TIKTOK_UPLOAD_MODE") or "zernio").strip().lower()
     # Pilihan: PUBLIC_TO_EVERYONE, MUTUAL_FOLLOW_FRIENDS, FOLLOWER_OF_CREATOR, SELF_ONLY
     tiktok_privacy_level: str = (os.getenv("TIKTOK_PRIVACY_LEVEL") or "PUBLIC_TO_EVERYONE").strip().upper()
+
+    # Zernio API (Auto-Publish Publik TikTok tanpa tunggu audit TikTok)
+    zernio_api_key: str = os.getenv("ZERNIO_API_KEY", "")
+    zernio_tiktok_account_id: str = os.getenv("ZERNIO_TIKTOK_ACCOUNT_ID", "")
 
     # Video specs (TikTok 9:16 vertical)
     video_width: int = 1080
@@ -83,8 +87,10 @@ def load_settings() -> Settings:
         tiktok_redirect_uri=os.getenv("TIKTOK_REDIRECT_URI") or "http://localhost:8765/callback",
         tiktok_refresh_token=os.getenv("TIKTOK_REFRESH_TOKEN", ""),
         tiktok_access_token=os.getenv("TIKTOK_ACCESS_TOKEN", ""),
-        tiktok_upload_mode=(os.getenv("TIKTOK_UPLOAD_MODE") or "inbox").strip().lower(),
+        tiktok_upload_mode=(os.getenv("TIKTOK_UPLOAD_MODE") or "zernio").strip().lower(),
         tiktok_privacy_level=(os.getenv("TIKTOK_PRIVACY_LEVEL") or "PUBLIC_TO_EVERYONE").strip().upper(),
+        zernio_api_key=os.getenv("ZERNIO_API_KEY", ""),
+        zernio_tiktok_account_id=os.getenv("ZERNIO_TIKTOK_ACCOUNT_ID", ""),
         target_scenes=int(os.getenv("TARGET_SCENES") or "6"),
         bgm_path=os.getenv("BGM_PATH", ""),
         bgm_volume=float(os.getenv("BGM_VOLUME") or "0.10"),
