@@ -1,9 +1,9 @@
 name: Daily TikTok Kimia Agent
 
 on:
-  schedule:
-    # Jalan otomatis setiap hari pukul 10:00 WIB (03:00 UTC)
-    - cron: "0 3 * * *"
+  # Jadwal harian otomatis kini berjalan tepat waktu di VPS crontab (10:05 WIB)
+  # agar tidak terkena antrean delay 60-100 menit GitHub Actions.
+  # Workflow ini tetap aktif untuk eksekusi manual (Run workflow) kapan saja.
   workflow_dispatch:
     inputs:
       custom_topic:
