@@ -1,0 +1,80 @@
+name: Daily Kimia Instagram Reels (@dmktgr)
+
+on:
+  schedule:
+    # Jalan otomatis setiap hari pukul 10:15 WIB (03:15 UTC) — GRATIS 24/7
+    - cron: "15 3 * * *"
+  workflow_dispatch:
+    inputs:
+      post_format:
+        description: "Format postingan (reels / carousel / alternate)"
+        required: false
+        default: "reels"
+        type: choice
+        options:
+          - reels
+          - carousel
+          - alternate
+      force_post:
+        description: "Paksa posting hari ini"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  autopost-instagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg, font, dan Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core unzip
+          which google-chrome || which chromium-browser || sudo apt-get install -y chromium-browser
+
+      - name: Ekstrak bundel kimia-ig-agent dan pasang state terbaru
+        run: |
+          rm -rf _ig_work && mkdir -p _ig_work
+          unzip -qo kimia-ig-agent.zip -d _ig_work
+          if [ -f ig_state/agent_state.json ]; then
+            cp ig_state/agent_state.json _ig_work/agent_state.json
+          fi
+          cd _ig_work && npm install --no-audit --no-fund
+
+      - name: Generate & Auto-Publish Instagram Reels (@dmktgr via Zernio)
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          POST_FORMAT: ${{ github.event.inputs.post_format || 'reels' }}
+          FORCE_POST: ${{ github.event.inputs.force_post || 'false' }}
+        run: |
+          cd _ig_work
+          ARGS=(--format="$POST_FORMAT")
+          if [ "$FORCE_POST" = "true" ]; then
+            ARGS+=(--force)
+          fi
+          node vps_autopost.mjs "${ARGS[@]}"
+
+      - name: Simpan progres agent_state.json
+        run: |
+          mkdir -p ig_state
+          cp _ig_work/agent_state.json ig_state/agent_state.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ig_state/agent_state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update instagram autopost state [skip ci]"
+            git push
+          fi
