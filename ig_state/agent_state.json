@@ -1,0 +1,58 @@
+{
+  "current_day": 6,
+  "total_generated": 30,
+  "total_posted": 5,
+  "current_followers": 0,
+  "target_followers": 5000,
+  "last_run_at": "2026-12-15T07:41:46.735Z",
+  "history": [
+    {
+      "hari": 1,
+      "format": "carousel",
+      "judul_topik": "Kenapa Bawang Merah Bikin Menangis?",
+      "output_dir": "output/hari-01",
+      "posted": true,
+      "posted_date_wib": "2026-12-08",
+      "generated_at": "2026-12-08T05:58:12.263Z"
+    },
+    {
+      "hari": 2,
+      "format": "reels",
+      "judul_topik": "Bagaimana Kopi Menipu Otak Agar Tidak Ngantuk?",
+      "output_dir": "output/hari-02",
+      "posted": true,
+      "posted_date_wib": "2026-12-08",
+      "generated_at": "2026-12-08T06:49:18.000Z"
+    },
+    {
+      "hari": 3,
+      "format": "carousel",
+      "judul_topik": "Mitos vs Fakta: Air Alkali Bikin Darah Lebih Basa?",
+      "output_dir": "output/hari-03",
+      "ig_media_id": "17925166737525800",
+      "posted": true,
+      "posted_date_wib": "2026-12-08",
+      "generated_at": "2026-12-08T07:13:12.639Z"
+    },
+    {
+      "hari": 4,
+      "format": "carousel",
+      "judul_topik": "Kenapa Es Mengapung Padahal Benda Padat Lain Tenggelam?",
+      "output_dir": "output/hari-04",
+      "posted": true,
+      "posted_date_wib": "2026-12-09",
+      "generated_at": "2026-12-09T03:00:50.286Z"
+    },
+    {
+      "hari": 5,
+      "format": "reels",
+      "judul_topik": "Kimia Skincare: Vitamin C vs Niacinamide, Jangan Asal Campur?",
+      "output_dir": "output/hari-05",
+      "ig_media_id": "6b20ef36f19ef30719c4a95d",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-15",
+      "generated_at": "2026-12-15T07:41:46.735Z"
+    }
+  ]
+}
