@@ -1,5 +1,5 @@
 {
-  "last_category_index": 3,
+  "last_category_index": 4,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -39,6 +39,16 @@
       "caption": "Logam ajaib ini bisa cair di tangan kamu! Galium adalah logam pasca-transisi unik. Siapa yang pengen coba? Tulis di komentar! #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar #eksperimen",
       "video_path": "output/2026-12-15_logam-cair-di-tangan/2026-12-15_logam-cair-di-tangan.mp4",
       "publish_id": "6b20eb5efbfded94606a8c9d",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-16T03:41:36.633101+00:00",
+      "category": "mitos_vs_fakta",
+      "topic": "Benarkah air panas lebih cepat membeku daripada air dingin? (Efek Mpemba)",
+      "title": "Air Panas Lebih Cepat Beku?",
+      "caption": "Ternyata air panas bisa lebih cepat jadi es batu dibanding air dingin lho! Penasaran kan kenapa bisa begitu? Tonton sampai habis ya!\n\n#kimia #faktaunik #edukasi #sains #belajar #efekmpemba",
+      "video_path": "output/2026-12-16_air-panas-lebih-cepat-beku/2026-12-16_air-panas-lebih-cepat-beku.mp4",
+      "publish_id": "6b22086d8b3fc8722d83c0d9",
       "status": "publishing"
     }
   ]
