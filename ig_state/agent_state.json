@@ -1,10 +1,10 @@
 {
-  "current_day": 6,
+  "current_day": 7,
   "total_generated": 30,
-  "total_posted": 5,
+  "total_posted": 6,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2026-12-15T07:41:46.735Z",
+  "last_run_at": "2026-12-16T03:54:44.208Z",
   "history": [
     {
       "hari": 1,
@@ -53,6 +53,17 @@
       "posted": true,
       "posted_date_wib": "2026-12-15",
       "generated_at": "2026-12-15T07:41:46.735Z"
+    },
+    {
+      "hari": 6,
+      "format": "reels",
+      "judul_topik": "Kenapa Apel Cepat Menghitam Setelah Dipotong & Cara Mencegahnya?",
+      "output_dir": "output/hari-06",
+      "ig_media_id": "6b220b81f47b0a00db033f45",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-16",
+      "generated_at": "2026-12-16T03:54:44.208Z"
     }
   ]
 }
