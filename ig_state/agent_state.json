@@ -1,10 +1,10 @@
 {
-  "current_day": 7,
+  "current_day": 8,
   "total_generated": 30,
-  "total_posted": 6,
+  "total_posted": 7,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2026-12-16T03:54:44.208Z",
+  "last_run_at": "2026-12-17T03:53:07.094Z",
   "history": [
     {
       "hari": 1,
@@ -64,6 +64,17 @@
       "posted": true,
       "posted_date_wib": "2026-12-16",
       "generated_at": "2026-12-16T03:54:44.208Z"
+    },
+    {
+      "hari": 7,
+      "format": "reels",
+      "judul_topik": "Rahasia Gunung Berapi Soda Kue & Cuka di Rumah",
+      "output_dir": "output/hari-07",
+      "ig_media_id": "6b235c9fcb59b0445e5cf75a",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-17",
+      "generated_at": "2026-12-17T03:53:07.094Z"
     }
   ]
 }
