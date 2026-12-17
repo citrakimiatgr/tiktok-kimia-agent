@@ -1,5 +1,5 @@
 {
-  "last_category_index": 4,
+  "last_category_index": 0,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -49,6 +49,16 @@
       "caption": "Ternyata air panas bisa lebih cepat jadi es batu dibanding air dingin lho! Penasaran kan kenapa bisa begitu? Tonton sampai habis ya!\n\n#kimia #faktaunik #edukasi #sains #belajar #efekmpemba",
       "video_path": "output/2026-12-16_air-panas-lebih-cepat-beku/2026-12-16_air-panas-lebih-cepat-beku.mp4",
       "publish_id": "6b22086d8b3fc8722d83c0d9",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-17T03:40:02.513163+00:00",
+      "category": "kimia_makanan",
+      "topic": "Rahasia kimia kenapa daging panggang dan roti bakar baunya super wangi",
+      "title": "Aroma Lezat Daging Panggang",
+      "caption": "Ternyata bau wangi makanan panggang itu hasil kerja kimia tubuh mereka sendiri! Makanan panggang favoritmu apa nih? #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar",
+      "video_path": "output/2026-12-17_aroma-lezat-daging-panggang/2026-12-17_aroma-lezat-daging-panggang.mp4",
+      "publish_id": "6b23598ff340b349af347bc8",
       "status": "publishing"
     }
   ]
