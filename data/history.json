@@ -1,5 +1,5 @@
 {
-  "last_category_index": 0,
+  "last_category_index": 1,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -59,6 +59,16 @@
       "caption": "Ternyata bau wangi makanan panggang itu hasil kerja kimia tubuh mereka sendiri! Makanan panggang favoritmu apa nih? #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar",
       "video_path": "output/2026-12-17_aroma-lezat-daging-panggang/2026-12-17_aroma-lezat-daging-panggang.mp4",
       "publish_id": "6b23598ff340b349af347bc8",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-17T04:28:26.990261+00:00",
+      "category": "kimia_skincare",
+      "topic": "Bagaimana sunscreen kimia dan sunscreen fisik melindungi kulit dari UV",
+      "title": "Sunscreen Kimia vs Fisik",
+      "caption": "Pilih sunscreen fisik atau kimia? Ternyata cara kerjanya beda banget lho secara kimiawi! Kamu tim yang mana nih?\n\n#kimia #skincare #faktaunik #edukasi #sains #sunscreen",
+      "video_path": "output/2026-12-17_sunscreen-kimia-vs-fisik/2026-12-17_sunscreen-kimia-vs-fisik.mp4",
+      "publish_id": "6b2364e874366c4e9a7b5a39",
       "status": "publishing"
     }
   ]
