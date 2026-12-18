@@ -4,6 +4,7 @@ import logging
 import subprocess
 from pathlib import Path
 
+from .cartoon_animator import render_cartoon_scene_clip
 from .config import Settings
 from .models import GeneratedSceneMedia
 
@@ -163,50 +164,28 @@ class VideoComposer:
 
         w = self.settings.video_width
         h = self.settings.video_height
-        fps = self.settings.video_fps
+        fps = min(self.settings.video_fps, 24)
+        total_scenes = len(scenes)
 
-        # 1. Render tiap scene dengan efek Ken Burns & audio masing-masing
-        for scene in scenes:
+        # 1. Render tiap scene dengan animasi kartun 2D penuh (Prof. Kimi + properti topik) & audio
+        for idx, scene in enumerate(scenes):
             duration = scene.duration_sec + SCENE_PAD_SEC
-            frames = max(1, int(round(duration * fps)))
             clip_path = clips_dir / f"clip_{scene.scene_number:02d}.mp4"
-            vf = _ken_burns_filter(scene.motion, frames, w, h, fps)
+            topic_hint = f"{scene.on_screen_title} {scene.narration}"
 
-            logger.info("Merender scene %d (%.2f detik, gerak=%s)...", scene.scene_number, duration, scene.motion)
-            self._run_ffmpeg(
-                [
-                    "-loop",
-                    "1",
-                    "-i",
-                    scene.image_path,
-                    "-i",
-                    scene.audio_path,
-                    "-vf",
-                    vf,
-                    "-af",
-                    f"apad=pad_dur={SCENE_PAD_SEC:.2f},aresample=44100",
-                    "-t",
-                    f"{duration:.3f}",
-                    "-r",
-                    str(fps),
-                    "-c:v",
-                    "libx264",
-                    "-preset",
-                    "veryfast",
-                    "-crf",
-                    "21",
-                    "-pix_fmt",
-                    "yuv420p",
-                    "-c:a",
-                    "aac",
-                    "-ar",
-                    "44100",
-                    "-ac",
-                    "2",
-                    "-b:a",
-                    "128k",
-                    str(clip_path),
-                ]
+            logger.info("Merender scene kartun %d/%d (%.2f detik)...", scene.scene_number, total_scenes, duration)
+            render_cartoon_scene_clip(
+                output_mp4=clip_path,
+                audio_path=Path(scene.audio_path),
+                duration_sec=duration,
+                width=w,
+                height=h,
+                fps=fps,
+                topic_text=topic_hint,
+                scene_index=idx,
+                total_scenes=total_scenes,
+                add_bottom_scrim=True,
+                pad_audio_sec=SCENE_PAD_SEC,
             )
             clip_paths.append(clip_path)
 
