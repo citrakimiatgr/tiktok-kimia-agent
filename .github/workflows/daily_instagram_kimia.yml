@@ -43,6 +43,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core unzip
           which google-chrome || which chromium-browser || sudo apt-get install -y chromium-browser
+          python3 -m pip install -q --break-system-packages edge-tts
 
       - name: Ekstrak bundel kimia-ig-agent dan pasang state terbaru
         run: |
