@@ -1,10 +1,10 @@
 {
-  "current_day": 9,
+  "current_day": 10,
   "total_generated": 30,
-  "total_posted": 8,
+  "total_posted": 9,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2026-12-18T03:58:01.970Z",
+  "last_run_at": "2026-12-18T07:05:31.265Z",
   "history": [
     {
       "hari": 1,
@@ -86,6 +86,17 @@
       "posted": true,
       "posted_date_wib": "2026-12-18",
       "generated_at": "2026-12-18T03:58:01.970Z"
+    },
+    {
+      "hari": 9,
+      "format": "reels",
+      "judul_topik": "Dari Mana Datangnya 'Bau Hujan' yang Bikin Tenang?",
+      "output_dir": "output/hari-09",
+      "ig_media_id": "6b24db3777ad6709f2af5d36",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-18",
+      "generated_at": "2026-12-18T07:05:31.265Z"
     }
   ]
 }
