@@ -1,10 +1,10 @@
 {
-  "current_day": 8,
+  "current_day": 9,
   "total_generated": 30,
-  "total_posted": 7,
+  "total_posted": 8,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2026-12-17T03:53:07.094Z",
+  "last_run_at": "2026-12-18T03:58:01.970Z",
   "history": [
     {
       "hari": 1,
@@ -75,6 +75,17 @@
       "posted": true,
       "posted_date_wib": "2026-12-17",
       "generated_at": "2026-12-17T03:53:07.094Z"
+    },
+    {
+      "hari": 8,
+      "format": "reels",
+      "judul_topik": "Kenapa Penjual Es Putar & Es Krim Tradisional Pakai Garam Kasar?",
+      "output_dir": "output/hari-08",
+      "ig_media_id": "6b24af4689d54c0ba970f443",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-18",
+      "generated_at": "2026-12-18T03:58:01.970Z"
     }
   ]
 }
