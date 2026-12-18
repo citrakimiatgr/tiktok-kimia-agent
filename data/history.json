@@ -1,5 +1,5 @@
 {
-  "last_category_index": 2,
+  "last_category_index": 3,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -79,6 +79,16 @@
       "caption": "Ternyata sesederhana itu cara kerja sabun! Baru tahu atau sudah paham dari dulu? Tulis di komentar ya! #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar #tipsrumah",
       "video_path": "output/2026-12-18_rahasia-sabun-hancurkan-minyak/2026-12-18_rahasia-sabun-hancurkan-minyak.mp4",
       "publish_id": "6b24ac217e1d46c9e39390d6",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-18T07:00:31.151564+00:00",
+      "category": "fakta_unsur_unik",
+      "topic": "Kenapa emas tidak pernah berkarat meski terpendam ribuan tahun di laut",
+      "title": "Kenapa Emas Tidak Bisa Berkarat?",
+      "caption": "Ternyata elektron emas ngebut hampir secepat cahaya makanya anti karat! Benda apa di rumahmu yang pengen kamu tahu reaksi kimianya? #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar",
+      "video_path": "output/2026-12-18_kenapa-emas-tidak-bisa-berkarat/2026-12-18_kenapa-emas-tidak-bisa-berkarat.mp4",
+      "publish_id": "6b24da0c661bd8798f447148",
       "status": "publishing"
     }
   ]
