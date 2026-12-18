@@ -1,5 +1,5 @@
 {
-  "last_category_index": 1,
+  "last_category_index": 2,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -69,6 +69,16 @@
       "caption": "Pilih sunscreen fisik atau kimia? Ternyata cara kerjanya beda banget lho secara kimiawi! Kamu tim yang mana nih?\n\n#kimia #skincare #faktaunik #edukasi #sains #sunscreen",
       "video_path": "output/2026-12-17_sunscreen-kimia-vs-fisik/2026-12-17_sunscreen-kimia-vs-fisik.mp4",
       "publish_id": "6b2364e874366c4e9a7b5a39",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-18T03:44:36.434461+00:00",
+      "category": "kimia_rumah_tangga",
+      "topic": "Kenapa sabun bisa menghancurkan minyak dan virus padahal air biasa tidak bisa",
+      "title": "Rahasia Sabun Hancurkan Minyak",
+      "caption": "Ternyata sesederhana itu cara kerja sabun! Baru tahu atau sudah paham dari dulu? Tulis di komentar ya! #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar #tipsrumah",
+      "video_path": "output/2026-12-18_rahasia-sabun-hancurkan-minyak/2026-12-18_rahasia-sabun-hancurkan-minyak.mp4",
+      "publish_id": "6b24ac217e1d46c9e39390d6",
       "status": "publishing"
     }
   ]
