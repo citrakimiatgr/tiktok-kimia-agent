@@ -1,10 +1,10 @@
 {
-  "current_day": 10,
+  "current_day": 11,
   "total_generated": 30,
-  "total_posted": 9,
+  "total_posted": 10,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2026-12-18T07:05:31.265Z",
+  "last_run_at": "2026-12-19T03:53:14.102Z",
   "history": [
     {
       "hari": 1,
@@ -97,6 +97,17 @@
       "posted": true,
       "posted_date_wib": "2026-12-18",
       "generated_at": "2026-12-18T07:05:31.265Z"
+    },
+    {
+      "hari": 10,
+      "format": "reels",
+      "judul_topik": "Kenapa Cabai Terasa Panas & Pedas Padahal Suhunya Dingin?",
+      "output_dir": "output/hari-10",
+      "ig_media_id": "6b25ffa71b288fe9e20afafe",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-19",
+      "generated_at": "2026-12-19T03:53:14.102Z"
     }
   ]
 }
