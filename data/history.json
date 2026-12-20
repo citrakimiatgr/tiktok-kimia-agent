@@ -1,5 +1,5 @@
 {
-  "last_category_index": 4,
+  "last_category_index": 0,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -99,6 +99,16 @@
       "caption": "Siapa nih yang masih takut makan micin? Ternyata ini fakta kimianya! Kamu tim pakai micin atau gak? Tulis di komentar ya! #kimia #faktaunik #edukasi #sains #belajar #serunyadibelajar\n\n#kimia #faktaunik #edukasi #sains #belajar #serunyadibelajar",
       "video_path": "output/2026-12-19_msg-bikin-bodoh-ini-faktanya/2026-12-19_msg-bikin-bodoh-ini-faktanya.mp4",
       "publish_id": "6b25fc72c06893c565c1b88a",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-20T03:39:37.887292+00:00",
+      "category": "kimia_makanan",
+      "topic": "Kenapa apel yang sudah dipotong cepat berubah jadi cokelat dan trik lemonnya",
+      "title": "Misteri Apel Cokelat dan Air Lemon",
+      "caption": "Ternyata sesederhana itu cara kerja kimia di dapur kita! Kamu biasa pakai cara apa buat cegah apel jadi cokelat? Tulis di komen ya! #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar #tipsdapur",
+      "video_path": "output/2026-12-20_misteri-apel-cokelat-dan-air-lemon/2026-12-20_misteri-apel-cokelat-dan-air-lemon.mp4",
+      "publish_id": "6b274df73c535fcf8c743ea4",
       "status": "publishing"
     }
   ]
