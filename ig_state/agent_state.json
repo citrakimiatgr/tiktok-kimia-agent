@@ -1,10 +1,10 @@
 {
-  "current_day": 12,
+  "current_day": 13,
   "total_generated": 30,
-  "total_posted": 11,
+  "total_posted": 12,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2026-12-20T03:53:01.908Z",
+  "last_run_at": "2026-12-21T04:05:19.419Z",
   "history": [
     {
       "hari": 1,
@@ -119,6 +119,17 @@
       "posted": true,
       "posted_date_wib": "2026-12-20",
       "generated_at": "2026-12-20T03:53:01.908Z"
+    },
+    {
+      "hari": 12,
+      "format": "reels",
+      "judul_topik": "Rahasia Warna-Warni Kembang Api: Semua Berkat Unsur Kimia!",
+      "output_dir": "output/hari-12",
+      "ig_media_id": "6b28a57cd9d86f56ce3eaea4",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-21",
+      "generated_at": "2026-12-21T04:05:19.419Z"
     }
   ]
 }
