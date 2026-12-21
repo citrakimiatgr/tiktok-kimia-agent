@@ -1,5 +1,5 @@
 {
-  "last_category_index": 0,
+  "last_category_index": 1,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -109,6 +109,16 @@
       "caption": "Ternyata sesederhana itu cara kerja kimia di dapur kita! Kamu biasa pakai cara apa buat cegah apel jadi cokelat? Tulis di komen ya! #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar #tipsdapur",
       "video_path": "output/2026-12-20_misteri-apel-cokelat-dan-air-lemon/2026-12-20_misteri-apel-cokelat-dan-air-lemon.mp4",
       "publish_id": "6b274df73c535fcf8c743ea4",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-21T03:55:06.520997+00:00",
+      "category": "kimia_skincare",
+      "topic": "Kenapa Niacinamide jadi bahan favorit sejuta umat di skincare",
+      "title": "Sihir Kimia Niacinamide",
+      "caption": "Ternyata sesakti itu ya cara kerja Niacinamide di kulit kita! Skincare kamu ada kandungan ini juga gak? Tulis di komen ya! #kimia #skincare #edukasi #faktaunik #sains\n\n#kimia #skincare #edukasi #faktaunik #sains #niacinamide",
+      "video_path": "output/2026-12-21_sihir-kimia-niacinamide/2026-12-21_sihir-kimia-niacinamide.mp4",
+      "publish_id": "6b28a317677980463c6e256a",
       "status": "publishing"
     }
   ]
