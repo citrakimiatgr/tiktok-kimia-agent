@@ -1,10 +1,10 @@
 {
-  "current_day": 13,
+  "current_day": 14,
   "total_generated": 30,
-  "total_posted": 12,
+  "total_posted": 13,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2026-12-21T04:05:19.419Z",
+  "last_run_at": "2026-12-22T04:00:07.932Z",
   "history": [
     {
       "hari": 1,
@@ -130,6 +130,17 @@
       "posted": true,
       "posted_date_wib": "2026-12-21",
       "generated_at": "2026-12-21T04:05:19.419Z"
+    },
+    {
+      "hari": 13,
+      "format": "reels",
+      "judul_topik": "Kenapa Sabun Bisa Menghancurkan Minyak & Virus Sekaligus?",
+      "output_dir": "output/hari-13",
+      "ig_media_id": "6b29f5c4bffb3a1114ec9e75",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-22",
+      "generated_at": "2026-12-22T04:00:07.932Z"
     }
   ]
 }
