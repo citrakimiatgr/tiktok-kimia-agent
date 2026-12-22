@@ -1,5 +1,5 @@
 {
-  "last_category_index": 1,
+  "last_category_index": 2,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -119,6 +119,16 @@
       "caption": "Ternyata sesakti itu ya cara kerja Niacinamide di kulit kita! Skincare kamu ada kandungan ini juga gak? Tulis di komen ya! #kimia #skincare #edukasi #faktaunik #sains\n\n#kimia #skincare #edukasi #faktaunik #sains #niacinamide",
       "video_path": "output/2026-12-21_sihir-kimia-niacinamide/2026-12-21_sihir-kimia-niacinamide.mp4",
       "publish_id": "6b28a317677980463c6e256a",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-22T03:50:00.767576+00:00",
+      "category": "kimia_rumah_tangga",
+      "topic": "Kenapa baking soda ampuh menghilangkan bau kulkas",
+      "title": "Baking Soda Lawan Bau Kulkas",
+      "caption": "Ternyata sesimpel itu cara kimia bekerja basmi bau kulkas! Siapa yang sering taruh baking soda di kulkas? Tulis di komentar ya! #kimia #sains #faktaunik #edukasi #tipsrumah\n\n#kimia #sains #faktaunik #edukasi #tipsrumahtangga",
+      "video_path": "output/2026-12-22_baking-soda-lawan-bau-kulkas/2026-12-22_baking-soda-lawan-bau-kulkas.mp4",
+      "publish_id": "6b29f365b4bb614fa3b4e454",
       "status": "publishing"
     }
   ]
