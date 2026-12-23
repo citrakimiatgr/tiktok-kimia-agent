@@ -1,10 +1,10 @@
 {
-  "current_day": 14,
+  "current_day": 15,
   "total_generated": 30,
-  "total_posted": 13,
+  "total_posted": 14,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2026-12-22T04:00:07.932Z",
+  "last_run_at": "2026-12-23T04:01:47.151Z",
   "history": [
     {
       "hari": 1,
@@ -141,6 +141,17 @@
       "posted": true,
       "posted_date_wib": "2026-12-22",
       "generated_at": "2026-12-22T04:00:07.932Z"
+    },
+    {
+      "hari": 14,
+      "format": "reels",
+      "judul_topik": "Kenapa Pisang Cepat Matang Kalau Ditaruh Dekat Apel?",
+      "output_dir": "output/hari-14",
+      "ig_media_id": "6b2b47a7a00a9f2fffd9f4fa",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-23",
+      "generated_at": "2026-12-23T04:01:47.151Z"
     }
   ]
 }
