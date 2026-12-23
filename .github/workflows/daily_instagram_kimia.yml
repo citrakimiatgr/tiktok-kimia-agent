@@ -20,6 +20,11 @@ on:
         required: false
         default: false
         type: boolean
+      topic:
+        description: "Tema khusus dari Telegram (opsional)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -60,13 +65,18 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           POST_FORMAT: ${{ github.event.inputs.post_format || 'reels' }}
           FORCE_POST: ${{ github.event.inputs.force_post || 'false' }}
+          CUSTOM_TOPIC: ${{ inputs.topic }}
         run: |
           cd _ig_work
-          ARGS=(--format="$POST_FORMAT")
-          if [ "$FORCE_POST" = "true" ]; then
-            ARGS+=(--force)
+          if [ -n "$CUSTOM_TOPIC" ]; then
+            node publish_custom_reels.mjs --topic="$CUSTOM_TOPIC"
+          else
+            ARGS=(--format="$POST_FORMAT")
+            if [ "$FORCE_POST" = "true" ]; then
+              ARGS+=(--force)
+            fi
+            node vps_autopost.mjs "${ARGS[@]}"
           fi
-          node vps_autopost.mjs "${ARGS[@]}"
 
       - name: Simpan progres agent_state.json
         run: |
