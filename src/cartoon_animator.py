@@ -8,23 +8,52 @@ import wave
 from pathlib import Path
 from typing import Optional
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 logger = logging.getLogger(__name__)
 
 OUTLINE = (24, 34, 56)
 
 
-def detect_cartoon_theme(text: str) -> str:
-    """Pilih tema latar & properti kartun otomatis berdasarkan topik/narasi."""
+def detect_cartoon_theme(text: str, mood: str = "") -> str:
+    """Pilih adegan animasi kartun spesifik (14 storyboard) mengikuti kalimat yang sedang dibicarakan."""
     low = text.lower()
-    if any(k in low for k in ("kolam", "kaporit", "pac", "renang", "lumut", "tawas", "klorin", "air jernih", "filter air")):
+    # 1. Prioritas aksi spesifik per adegan (supaya tiap adegan dalam 1 video berubah visualnya!)
+    if mood == "celebrate" or any(
+        k in low for k in ("tokopedia", "subscribe", "dwimandirikimia", "katalog", "pesan", "belanja", "order", "follow", "komentar")
+    ):
+        return "cta_shop"
+    if any(
+        k in low for k in ("bahaya", "jangan", "hindari", "kesalahan", "beracun", "iritasi", "sarung tangan", "masker", "apd", "peringatan", "dilarang")
+    ):
+        return "safety_warning"
+    if any(
+        k in low for k in ("simpan", "penyimpanan", "awet", "tutup rapat", "sejuk", "kering", "matahari", "lembap", "wadah", "gudang")
+    ):
+        return "storage"
+    if any(
+        k in low for k in ("takaran", "dosis", "gelas ukur", "timbangan", "uji coba", "presisi", "kadar", "takar", "melarutkan", "larutkan")
+    ):
+        return "dosage"
+
+    # 2. Adegan fakta sains & topik kimia spesifik
+    if any(k in low for k in ("kembang api", "warna-warni", "stronsium", "barium", "elektron", "nyala", "eksoterm", "ledakan", "kilatan")):
+        return "fireworks"
+    if any(k in low for k in ("emas", "karat", "besi", "logam", "oksidasi", "keropos", "aqua regia", "korosi")):
+        return "rust_gold"
+    if any(k in low for k in ("hujan", "petrichor", "geosmin", "bau tanah")):
+        return "rain_petrichor"
+    if any(k in low for k in ("es batu", "mengapung", "membeku", "titik beku", "es krim", "es puter", "salju", "kristal heksagonal")):
+        return "ice_cold"
+    if any(k in low for k in ("parfum", "pewangi", "fiksatif", "wangi", "harum", "aroma", "semprot")):
+        return "perfume"
+    if any(k in low for k in ("kolam", "kaporit", "pac", "renang", "lumut", "tawas", "klorin", "kloramin", "air jernih", "filter air")):
         return "pool"
-    if any(k in low for k in ("sabun", "detergen", "laundry", "cuci", "busa", "texapon", "surfaktan", "pewangi", "shampo", "karbol", "pembersih", "slS".lower())):
+    if any(k in low for k in ("sabun", "detergen", "laundry", "cuci", "busa", "texapon", "surfaktan", "misel", "minyak", "lemak", "shampo", "karbol", "pembersih", "sls")):
         return "soap"
-    if any(k in low for k in ("makanan", "dapur", "minuman", "soda kue", "citrun", "asam sitrat", "pengawet", "cuka", "garam", "kopi", "teh", "buah", "bawang", "roti", "gula")):
+    if any(k in low for k in ("makanan", "dapur", "minuman", "soda kue", "citrun", "asam sitrat", "pengawet", "cuka", "cabai", "pedas", "capsaicin", "bawang", "kopi", "teh", "susu")):
         return "food"
-    if any(k in low for k in ("industri", "pabrik", "limbah", "pelarut", "hcl", "naoh", "soda api", "coating", "cat", "resin", "logam", "besi", "karat", "oli", "solvent")):
+    if any(k in low for k in ("industri", "pabrik", "limbah", "pelarut", "hcl", "naoh", "soda api", "coating", "cat", "resin", "oli", "solvent", "drum", "umkm")):
         return "industry"
     return "lab"
 
@@ -83,6 +112,87 @@ def compute_audio_envelope(audio_path: Optional[Path], num_frames: int, fps: int
 
 def _theme_palette(theme: str) -> dict[str, tuple[int, int, int]]:
     palettes = {
+        "fireworks": {
+            "sky_top": (12, 16, 48),
+            "sky_bot": (49, 26, 94),
+            "accent": (250, 204, 21),
+            "accent2": (244, 114, 182),
+            "desk": (15, 23, 42),
+            "desk_top": (167, 139, 250),
+            "liquid": (244, 114, 182),
+        },
+        "safety_warning": {
+            "sky_top": (127, 29, 29),
+            "sky_bot": (217, 119, 6),
+            "accent": (250, 204, 21),
+            "accent2": (239, 68, 68),
+            "desk": (69, 10, 10),
+            "desk_top": (250, 204, 21),
+            "liquid": (250, 204, 21),
+        },
+        "storage": {
+            "sky_top": (6, 78, 59),
+            "sky_bot": (16, 185, 129),
+            "accent": (52, 211, 153),
+            "accent2": (250, 204, 21),
+            "desk": (6, 55, 42),
+            "desk_top": (110, 231, 183),
+            "liquid": (52, 211, 153),
+        },
+        "dosage": {
+            "sky_top": (22, 78, 99),
+            "sky_bot": (14, 165, 233),
+            "accent": (56, 189, 248),
+            "accent2": (52, 211, 153),
+            "desk": (12, 45, 72),
+            "desk_top": (125, 211, 252),
+            "liquid": (56, 189, 248),
+        },
+        "cta_shop": {
+            "sky_top": (29, 78, 216),
+            "sky_bot": (16, 185, 129),
+            "accent": (250, 204, 21),
+            "accent2": (244, 114, 182),
+            "desk": (15, 23, 42),
+            "desk_top": (250, 204, 21),
+            "liquid": (52, 211, 153),
+        },
+        "rust_gold": {
+            "sky_top": (67, 20, 7),
+            "sky_bot": (180, 83, 9),
+            "accent": (250, 204, 21),
+            "accent2": (251, 146, 60),
+            "desk": (41, 18, 8),
+            "desk_top": (250, 204, 21),
+            "liquid": (250, 204, 21),
+        },
+        "rain_petrichor": {
+            "sky_top": (30, 58, 95),
+            "sky_bot": (71, 133, 158),
+            "accent": (52, 211, 153),
+            "accent2": (125, 211, 252),
+            "desk": (15, 42, 48),
+            "desk_top": (52, 211, 153),
+            "liquid": (56, 189, 248),
+        },
+        "ice_cold": {
+            "sky_top": (12, 74, 110),
+            "sky_bot": (186, 230, 253),
+            "accent": (56, 189, 248),
+            "accent2": (255, 255, 255),
+            "desk": (8, 47, 73),
+            "desk_top": (186, 230, 253),
+            "liquid": (125, 211, 252),
+        },
+        "perfume": {
+            "sky_top": (88, 28, 135),
+            "sky_bot": (219, 39, 119),
+            "accent": (244, 114, 182),
+            "accent2": (250, 204, 21),
+            "desk": (59, 7, 100),
+            "desk_top": (249, 168, 212),
+            "liquid": (244, 114, 182),
+        },
         "pool": {
             "sky_top": (14, 116, 178),
             "sky_bot": (103, 219, 245),
@@ -230,7 +340,157 @@ def _draw_animated_hero_prop(
     bob = int(math.sin(t * 2.8) * 14 * s)
     cy = cy + bob
 
-    if theme == "pool":
+    if theme == "fireworks":
+        # 3 animated colorful fireworks bursting in the night sky!
+        bursts = [
+            (cx - int(155 * s), cy - int(40 * s), (239, 68, 68), 0.0),
+            (cx + int(10 * s), cy - int(85 * s), (52, 211, 153), 0.33),
+            (cx + int(165 * s), cy - int(25 * s), (250, 204, 21), 0.66),
+        ]
+        for bx, by, col, offset in bursts:
+            phase = (t * 0.85 + offset) % 1.0
+            rad = int((20 + phase * 115) * s)
+            for ray in range(12):
+                ang = ray * (2.0 * math.pi / 12.0) + phase * 0.25
+                x1 = bx + int(math.cos(ang) * rad * 0.35)
+                y1 = by + int(math.sin(ang) * rad * 0.35)
+                x2 = bx + int(math.cos(ang) * rad)
+                y2 = by + int(math.sin(ang) * rad)
+                draw.line([(x1, y1), (x2, y2)], fill=col, width=max(3, int(6 * s)))
+                draw.ellipse([x2 - 6, y2 - 6, x2 + 6, y2 + 6], fill=(255, 255, 255))
+            draw.ellipse([bx - 12, by - 12, bx + 12, by + 12], fill=(255, 255, 255))
+
+    elif theme == "safety_warning":
+        # Pulsing yellow hazard triangle + crossed danger badge + protective shield
+        pulse = 1.0 + 0.08 * math.sin(t * 7.5)
+        tr = int(125 * s * pulse)
+        tri = [(cx, cy - tr), (cx + int(tr * 1.1), cy + int(tr * 0.85)), (cx - int(tr * 1.1), cy + int(tr * 0.85))]
+        draw.polygon(tri, fill=(250, 204, 21), outline=OUTLINE)
+        draw.line(tri + [tri[0]], fill=OUTLINE, width=8)
+        # Bold exclamation mark inside triangle
+        draw.rounded_rectangle([cx - int(14 * s), cy - int(52 * s), cx + int(14 * s), cy + int(22 * s)], radius=8, fill=OUTLINE)
+        draw.ellipse([cx - int(16 * s), cy + int(34 * s), cx + int(16 * s), cy + int(66 * s)], fill=OUTLINE)
+        # Rising warning vapor clouds on sides
+        for side in (-1, 1):
+            phase = (t * 0.9 + (0.5 if side == 1 else 0.0)) % 1.0
+            vx = cx + side * int(170 * s)
+            vy = cy + int(40 * s) - int(phase * 120 * s)
+            vr = int((24 + phase * 16) * s)
+            draw.ellipse([vx - vr, vy - vr, vx + vr, vy + vr], fill=(254, 202, 202), outline=(239, 68, 68), width=4)
+
+    elif theme == "storage":
+        # Neat cartoon storage cabinet/shelf with sealed bottles + green safe checkmark
+        sw = int(210 * s)
+        draw.rounded_rectangle([cx - sw, cy + int(75 * s), cx + sw, cy + int(105 * s)], radius=12, fill=(120, 53, 15), outline=OUTLINE, width=5)
+        b_cols = [(56, 189, 248), (52, 211, 153), (250, 204, 21)]
+        for i, col in enumerate(b_cols):
+            bx = cx - int(130 * s) + i * int(105 * s)
+            by = cy - int(35 * s)
+            draw.rounded_rectangle([bx, by, bx + int(70 * s), cy + int(75 * s)], radius=16, fill=col, outline=OUTLINE, width=5)
+            draw.rounded_rectangle([bx + int(14 * s), by - int(22 * s), bx + int(56 * s), by + int(6 * s)], radius=8, fill=(241, 245, 249), outline=OUTLINE, width=4)
+            draw.rectangle([bx + int(10 * s), by + int(30 * s), bx + int(60 * s), by + int(64 * s)], fill=(255, 255, 255), outline=OUTLINE, width=3)
+        # Animated green checkmark badge floating above
+        chk_r = int((46 + 5 * math.sin(t * 5.0)) * s)
+        chx, chy = cx + int(155 * s), cy - int(80 * s)
+        draw.ellipse([chx - chk_r, chy - chk_r, chx + chk_r, chy + chk_r], fill=(34, 197, 94), outline=OUTLINE, width=5)
+        draw.line([(chx - int(20 * s), chy + int(2 * s)), (chx - int(4 * s), chy + int(18 * s)), (chx + int(24 * s), chy - int(16 * s))], fill=(255, 255, 255), width=8)
+
+    elif theme == "dosage":
+        # Animated graduated measuring beaker filling up + precision pipette dripping drops!
+        bw, bh = int(95 * s), int(125 * s)
+        draw.rounded_rectangle([cx - bw, cy - bh // 2, cx + bw, cy + bh], radius=22, fill=(224, 247, 255), outline=OUTLINE, width=6)
+        fill_frac = 0.35 + 0.45 * (0.5 + 0.5 * math.sin(t * 2.2))
+        liq_top = cy + bh - int((bh * 1.35) * fill_frac)
+        draw.rounded_rectangle([cx - bw + 8, liq_top, cx + bw - 8, cy + bh - 8], radius=14, fill=(56, 189, 248))
+        # Measurement graduation ticks
+        for tick in range(5):
+            ty = cy - bh // 2 + int((tick + 1) * (bh * 1.25 / 5.5))
+            draw.line([(cx - bw + 12, ty), (cx - bw + int(44 * s), ty)], fill=OUTLINE, width=4)
+        # Pipette above dripping animated drop
+        py = cy - bh // 2 - int(78 * s)
+        draw.rounded_rectangle([cx - 16, py - 35, cx + 16, py + 15], radius=10, fill=(239, 68, 68), outline=OUTLINE, width=4)
+        draw.polygon([(cx - 10, py + 15), (cx + 10, py + 15), (cx, py + 48)], fill=(241, 245, 249), outline=OUTLINE)
+        drop_p = (t * 1.6) % 1.0
+        dy = py + 52 + int(drop_p * (liq_top - (py + 52)))
+        draw.ellipse([cx - 10, dy - 12, cx + 10, dy + 12], fill=(56, 189, 248), outline=OUTLINE, width=3)
+
+    elif theme == "cta_shop":
+        # Bouncing cartoon shopping cart + ringing golden bell + colorful confetti!
+        cart_y = cy + int(math.sin(t * 5.5) * 14 * s)
+        cw, ch = int(120 * s), int(85 * s)
+        draw.polygon([(cx - cw, cart_y - ch // 2), (cx + cw, cart_y - ch // 2), (cx + int(cw * 0.8), cart_y + ch // 2), (cx - int(cw * 0.8), cart_y + ch // 2)], fill=(34, 197, 94), outline=OUTLINE)
+        draw.line([(cx - cw, cart_y - ch // 2), (cx + cw, cart_y - ch // 2), (cx + int(cw * 0.8), cart_y + ch // 2), (cx - int(cw * 0.8), cart_y + ch // 2), (cx - cw, cart_y - ch // 2)], fill=OUTLINE, width=6)
+        # Handle & wheels
+        draw.line([(cx - cw, cart_y - ch // 2), (cx - cw - int(32 * s), cart_y - ch // 2 - int(34 * s))], fill=OUTLINE, width=7)
+        for wx in (cx - int(55 * s), cx + int(55 * s)):
+            draw.ellipse([wx - 22, cart_y + ch // 2 + 4, wx + 22, cart_y + ch // 2 + 48], fill=(250, 204, 21), outline=OUTLINE, width=5)
+        # Confetti particles fluttering
+        conf_cols = [(250, 204, 21), (244, 114, 182), (56, 189, 248), (52, 211, 153)]
+        for i in range(8):
+            phase = (t * 0.7 + i * 0.14) % 1.0
+            px = cx + int(math.sin(t * 3.0 + i * 1.9) * 200 * s)
+            py = cy - int(140 * s) + int(phase * 250 * s)
+            draw.rectangle([px - 9, py - 9, px + 9, py + 9], fill=conf_cols[i % 4], outline=OUTLINE, width=2)
+
+    elif theme == "rust_gold":
+        # Left: rusty brown iron bar; Right: gleaming gold bar with animated sparkles!
+        lx, rx = cx - int(130 * s), cx + int(130 * s)
+        # Rusty bar
+        draw.rounded_rectangle([lx - int(85 * s), cy - int(45 * s), lx + int(85 * s), cy + int(55 * s)], radius=18, fill=(154, 52, 18), outline=OUTLINE, width=6)
+        for sp in range(5):
+            sx = lx - int(55 * s) + sp * int(26 * s)
+            sy = cy + int(math.sin(sp * 2.1) * 20 * s)
+            draw.ellipse([sx - 10, sy - 10, sx + 10, sy + 10], fill=(124, 45, 18))
+        # Shiny gold bar
+        draw.polygon([(rx - int(90 * s), cy + int(55 * s)), (rx - int(65 * s), cy - int(45 * s)), (rx + int(65 * s), cy - int(45 * s)), (rx + int(90 * s), cy + int(55 * s))], fill=(250, 204, 21), outline=OUTLINE)
+        draw.line([(rx - int(90 * s), cy + int(55 * s)), (rx - int(65 * s), cy - int(45 * s)), (rx + int(65 * s), cy - int(45 * s)), (rx + int(90 * s), cy + int(55 * s)), (rx - int(90 * s), cy + int(55 * s))], fill=OUTLINE, width=6)
+        _draw_sparkle(draw, rx + int(55 * s), cy - int(58 * s), int((22 + 8 * math.sin(t * 6.0)) * s), (255, 255, 255))
+        _draw_sparkle(draw, rx - int(60 * s), cy - int(25 * s), int((16 + 6 * math.cos(t * 6.0)) * s), (255, 255, 255))
+
+    elif theme == "rain_petrichor":
+        # Cute cartoon rain cloud + animated falling raindrops + rising green aroma waves!
+        cy_c = cy - int(65 * s)
+        for dx, dy, r in [(-75, 12, 48), (0, -14, 62), (78, 12, 46)]:
+            draw.ellipse([cx + int(dx * s) - int(r * s), cy_c + int(dy * s) - int(r * s), cx + int(dx * s) + int(r * s), cy_c + int(dy * s) + int(r * s)], fill=(226, 232, 240), outline=OUTLINE, width=5)
+        for i in range(6):
+            phase = (t * 1.1 + i * 0.21) % 1.0
+            rx = cx - int(110 * s) + i * int(44 * s)
+            ry = cy_c + int(55 * s) + int(phase * 140 * s)
+            draw.ellipse([rx - 7, ry - 12, rx + 7, ry + 12], fill=(56, 189, 248), outline=OUTLINE, width=3)
+        # Rising petrichor aroma bubbles
+        for i in range(3):
+            phase = (t * 0.7 + i * 0.33) % 1.0
+            ax = cx - int(80 * s) + i * int(80 * s) + int(math.sin(t * 4.0 + i) * 14 * s)
+            ay = cy + int(115 * s) - int(phase * 95 * s)
+            draw.ellipse([ax - 12, ay - 12, ax + 12, ay + 12], fill=(52, 211, 153), outline=OUTLINE, width=3)
+
+    elif theme == "ice_cold":
+        # Bobbing glossy ice cube floating on blue water + falling snowflakes
+        ice_y = cy - int(15 * s) + int(math.sin(t * 3.2) * 12 * s)
+        ir = int(75 * s)
+        draw.rounded_rectangle([cx - ir, ice_y - ir, cx + ir, ice_y + ir], radius=22, fill=(224, 242, 254), outline=OUTLINE, width=6)
+        draw.line([(cx - int(45 * s), ice_y - int(40 * s)), (cx - int(15 * s), ice_y - int(10 * s))], fill=(255, 255, 255), width=8)
+        # Cold water wave below
+        draw.rounded_rectangle([cx - int(220 * s), cy + int(35 * s), cx + int(220 * s), cy + int(115 * s)], radius=24, fill=(14, 165, 233), outline=OUTLINE, width=5)
+        for i in range(6):
+            phase = (t * 0.65 + i * 0.18) % 1.0
+            sx = cx - int(170 * s) + i * int(68 * s)
+            sy = cy - int(140 * s) + int(phase * 170 * s)
+            _draw_sparkle(draw, sx, sy, int(14 * s), (255, 255, 255))
+
+    elif theme == "perfume":
+        # Cute perfume bottle spraying sparkling scent particles!
+        pw, ph = int(85 * s), int(105 * s)
+        draw.rounded_rectangle([cx - pw - int(40 * s), cy - ph // 2, cx + pw - int(40 * s), cy + ph], radius=28, fill=(244, 114, 182), outline=OUTLINE, width=6)
+        draw.rectangle([cx - 64, cy - ph // 2 - 36, cx - 16, cy - ph // 2], fill=(250, 204, 21), outline=OUTLINE, width=5)
+        for i in range(7):
+            phase = (t * 1.1 + i * 0.15) % 1.0
+            px = cx + int(10 * s) + int(phase * 220 * s)
+            py = cy - ph // 2 - 18 + int(math.sin(i * 1.7) * phase * 95 * s)
+            pr = int((10 + (1.0 - phase) * 12) * s)
+            draw.ellipse([px - pr, py - pr, px + pr, py + pr], fill=(254, 240, 138) if i % 2 == 0 else (249, 168, 212), outline=OUTLINE, width=2)
+
+    elif theme == "pool":
         # Animated cartoon water pool splash + pH drops
         wave_w = int(340 * s)
         wave_h = int(120 * s)
@@ -598,8 +858,8 @@ def render_cartoon_scene_clip(
     ffmpeg_bin: str = "ffmpeg",
 ) -> Path:
     """Render satu klip MP4 kartun 2D beranimasi penuh langsung via pipe ke FFmpeg (cepat & hemat RAM)."""
-    theme = detect_cartoon_theme(topic_text)
     mood = detect_scene_mood(scene_index, total_scenes)
+    theme = detect_cartoon_theme(topic_text, mood=mood)
     pal = _theme_palette(theme)
     is_vertical = height > width
 
@@ -692,9 +952,10 @@ def render_cartoon_scene_clip(
                 _draw_animated_hero_prop(draw, width // 2, int(height * 0.29), 0.95, t, theme, pal)
                 _draw_prof_kimi_mascot(draw, width // 2, int(height * 0.69), 1.0, t, envelope[f], mood, pal)
             else:
-                # Horizontal 1920x1080: Hero prop on left-center, Prof. Kimi on right-center
-                _draw_animated_hero_prop(draw, int(width * 0.30), int(height * 0.44), 1.0, t, theme, pal)
-                _draw_prof_kimi_mascot(draw, int(width * 0.72), int(height * 0.76), 0.95, t, envelope[f], mood, pal)
+                # Horizontal 16:9 (1280x720 or 1920x1080): scale proportionally to height, keep clear of left headline
+                h_scale = (height / 1080.0) * 0.85
+                _draw_animated_hero_prop(draw, int(width * 0.30), int(height * 0.35), h_scale, t, theme, pal)
+                _draw_prof_kimi_mascot(draw, int(width * 0.78), int(height * 0.69), h_scale * 0.94, t, envelope[f], mood, pal)
 
             if scrim_img is not None:
                 frame.paste(scrim_img, (0, 0), scrim_img)
@@ -712,3 +973,151 @@ def render_cartoon_scene_clip(
 
     logger.info("Scene kartun %d selesai dirender (tema=%s, mood=%s, %d frame).", scene_index + 1, theme, mood, num_frames)
     return output_mp4
+
+
+def _load_thumb_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    candidates = [
+        "C:/Windows/Fonts/segoeuib.ttf",
+        "C:/Windows/Fonts/arialbd.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    ]
+    for path in candidates:
+        if Path(path).exists():
+            try:
+                return ImageFont.truetype(path, size=size)
+            except OSError:
+                pass
+    return ImageFont.load_default()
+
+
+def _wrap_thumb_lines(text: str, max_chars: int, max_lines: int = 3) -> list[str]:
+    clean = text.replace("|", " ").strip()
+    words = clean.split()
+    lines: list[str] = []
+    cur = ""
+    for w in words:
+        cand = f"{cur} {w}".strip()
+        if len(cand) > max_chars and cur:
+            lines.append(cur)
+            cur = w
+            if len(lines) >= max_lines:
+                break
+        else:
+            cur = cand
+    if cur and len(lines) < max_lines:
+        lines.append(cur)
+    return lines[:max_lines]
+
+
+def render_cartoon_thumbnail(
+    output_path: Path,
+    title: str,
+    *,
+    aspect_ratio: str = "16:9",
+    badge_text: str = "FAKTA KIMIA SERU!",
+    subtitle_text: str = "PT DWI MANDIRI KIMIA • PROF. KIMI",
+) -> Path:
+    """Buat thumbnail YouTube/Shorts/Reels bergaya kartun mencolok, kontras tinggi, & menarik klik."""
+    is_vertical = aspect_ratio == "9:16"
+    width, height = (1080, 1920) if is_vertical else (1280, 720)
+    theme = detect_cartoon_theme(title)
+    pal = _theme_palette(theme)
+
+    img = _build_static_backdrop(width, height, theme).convert("RGBA")
+
+    # 1. Comic radial sunburst rays behind the focal area for high-CTR visual punch
+    rays = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(rays)
+    ray_cx = int(width * (0.50 if is_vertical else 0.74))
+    ray_cy = int(height * (0.52 if is_vertical else 0.50))
+    radius = int(max(width, height) * 1.15)
+    num_rays = 16
+    for i in range(num_rays):
+        if i % 2 != 0:
+            continue
+        a1 = (2.0 * math.pi * i) / num_rays
+        a2 = (2.0 * math.pi * (i + 0.65)) / num_rays
+        pts = [
+            (ray_cx, ray_cy),
+            (ray_cx + int(math.cos(a1) * radius), ray_cy + int(math.sin(a1) * radius)),
+            (ray_cx + int(math.cos(a2) * radius), ray_cy + int(math.sin(a2) * radius)),
+        ]
+        rd.polygon(pts, fill=(255, 255, 255, 26))
+    img = Image.alpha_composite(img, rays).convert("RGB")
+    draw = ImageDraw.Draw(img)
+
+    # 2. Draw Hero Cartoon Prop + Large Expressive Prof. Kimi Mascot
+    if is_vertical:
+        _draw_animated_hero_prop(draw, width // 2, int(height * 0.27), 1.05, 0.4, theme, pal)
+        _draw_prof_kimi_mascot(draw, width // 2, int(height * 0.69), 1.15, 0.35, 0.75, "excited", pal)
+    else:
+        _draw_animated_hero_prop(draw, int(width * 0.85), int(height * 0.25), 0.56, 0.4, theme, pal)
+        _draw_prof_kimi_mascot(draw, int(width * 0.74), int(height * 0.80), 0.92, 0.35, 0.75, "excited", pal)
+
+    # 3. Sparkles around mascot
+    _draw_sparkle(draw, int(width * 0.56), int(height * 0.16), 24, (250, 204, 21))
+    _draw_sparkle(draw, int(width * 0.93), int(height * 0.44), 20, (250, 204, 21))
+
+    # 4. Dark translucent panel behind headline so text pops with 100% contrast
+    panel = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(panel)
+    if is_vertical:
+        pd.rounded_rectangle(
+            [48, int(height * 0.72), width - 48, height - 90],
+            radius=40,
+            fill=(10, 18, 38, 225),
+            outline=(250, 204, 21, 255),
+            width=6,
+        )
+    else:
+        # Left dark gradient vignette for bold YouTube 16:9 headline
+        for x in range(int(width * 0.64)):
+            alpha = int(210 * (1.0 - (x / max(1, width * 0.64)) ** 1.6))
+            pd.line([(x, 0), (x, height)], fill=(8, 15, 34, alpha))
+    img.paste(panel, (0, 0), panel)
+    draw = ImageDraw.Draw(img)
+
+    # 5. Vibrant Top Badge Pill
+    badge_font = _load_thumb_font(int(width * (0.036 if is_vertical else 0.025)))
+    bx = 76 if is_vertical else 52
+    by = 110 if is_vertical else 44
+    b_box = draw.textbbox((0, 0), badge_text, font=badge_font)
+    bw = (b_box[2] - b_box[0]) + 46
+    bh = (b_box[3] - b_box[1]) + 24
+    draw.rounded_rectangle([bx, by, bx + bw, by + bh], radius=bh // 2, fill=(239, 68, 68), outline=(255, 255, 255), width=4)
+    draw.text((bx + 23, by + 9), badge_text, fill=(255, 255, 255), font=badge_font)
+
+    # 6. Giant Click-Worthy Outlined Headline
+    head_font = _load_thumb_font(int(width * (0.072 if is_vertical else 0.056)))
+    lines = _wrap_thumb_lines(title.upper(), max_chars=17 if is_vertical else 18, max_lines=3)
+    hx = 82 if is_vertical else 52
+    hy = int(height * 0.745) if is_vertical else 142
+    step_y = int(width * (0.088 if is_vertical else 0.070))
+
+    for i, line in enumerate(lines):
+        fill_color = (250, 204, 21) if i == 0 else (255, 255, 255)
+        # Drop shadow + thick dark comic stroke
+        draw.text((hx + 5, hy + 6), line, fill=(10, 15, 28), font=head_font)
+        draw.text(
+            (hx, hy),
+            line,
+            fill=fill_color,
+            font=head_font,
+            stroke_width=8,
+            stroke_fill=(15, 23, 42),
+        )
+        hy += step_y
+
+    # 7. Crisp Bottom Brand Strip
+    sub_font = _load_thumb_font(int(width * (0.028 if is_vertical else 0.021)))
+    sy = height - 148 if is_vertical else height - 76
+    s_box = draw.textbbox((0, 0), subtitle_text, font=sub_font)
+    sw = (s_box[2] - s_box[0]) + 36
+    sh = (s_box[3] - s_box[1]) + 20
+    draw.rounded_rectangle([hx, sy, hx + sw, sy + sh], radius=14, fill=(2, 132, 199), outline=(255, 255, 255), width=3)
+    draw.text((hx + 18, sy + 8), subtitle_text, fill=(255, 255, 255), font=sub_font)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(output_path, format="PNG")
+    return output_path
