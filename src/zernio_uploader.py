@@ -117,6 +117,7 @@ class ZernioTikTokUploader:
                     "allow_comment": True,
                     "allow_duet": True,
                     "allow_stitch": True,
+                    "video_cover_timestamp_ms": 600,
                     "content_preview_confirmed": True,
                     "express_consent_given": True,
                 },
