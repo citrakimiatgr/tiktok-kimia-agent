@@ -1,10 +1,10 @@
 {
-  "current_day": 15,
+  "current_day": 16,
   "total_generated": 30,
-  "total_posted": 14,
+  "total_posted": 15,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2026-12-23T04:01:47.151Z",
+  "last_run_at": "2026-12-24T04:01:28.340Z",
   "history": [
     {
       "hari": 1,
@@ -152,6 +152,17 @@
       "posted": true,
       "posted_date_wib": "2026-12-23",
       "generated_at": "2026-12-23T04:01:47.151Z"
+    },
+    {
+      "hari": 15,
+      "format": "reels",
+      "judul_topik": "Reaksi Maillard: Rahasia Kimia Kenapa Makanan Panggang Super Enak!",
+      "output_dir": "output/hari-15",
+      "ig_media_id": "6b2c9915096969cb6f2c5194",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-24",
+      "generated_at": "2026-12-24T04:01:28.340Z"
     }
   ]
 }
