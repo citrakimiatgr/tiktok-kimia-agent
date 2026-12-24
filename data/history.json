@@ -1,5 +1,5 @@
 {
-  "last_category_index": 3,
+  "last_category_index": 4,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -139,6 +139,16 @@
       "caption": "Ternyata ini alasan ilmiah kenapa suara kita jadi mirip bebek kalau hirup gas helium! Siapa yang mau coba? #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar",
       "video_path": "output/2026-12-23_misteri-balon-helium/2026-12-23_misteri-balon-helium.mp4",
       "publish_id": "6b2b44dade2ba20b79444a70",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-24T03:50:17.516038+00:00",
+      "category": "mitos_vs_fakta",
+      "topic": "Apakah air alkali benar-benar mengubah pH darah tubuh kita?",
+      "title": "Mitos Air Alkali",
+      "caption": "Emang iya air alkali bisa bikin tubuh lebih sehat secara kimia? Jawabannya ada di video ini! Pernah beli juga? Tulis di komen ya!\n\n#kimia #faktaunik #edukasi #sains #belajar #kesehatan #airalkali",
+      "video_path": "output/2026-12-24_mitos-air-alkali/2026-12-24_mitos-air-alkali.mp4",
+      "publish_id": "6b2c9676ad7b557c49d38b0c",
       "status": "publishing"
     }
   ]
