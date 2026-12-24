@@ -1,5 +1,5 @@
 {
-  "last_category_index": 4,
+  "last_category_index": 0,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -149,6 +149,16 @@
       "caption": "Emang iya air alkali bisa bikin tubuh lebih sehat secara kimia? Jawabannya ada di video ini! Pernah beli juga? Tulis di komen ya!\n\n#kimia #faktaunik #edukasi #sains #belajar #kesehatan #airalkali",
       "video_path": "output/2026-12-24_mitos-air-alkali/2026-12-24_mitos-air-alkali.mp4",
       "publish_id": "6b2c9676ad7b557c49d38b0c",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-24T04:23:43.687375+00:00",
+      "category": "custom",
+      "topic": "fakta unik garam",
+      "title": "Rahasia Kristal Garam Dapur",
+      "caption": "Siapa sangka bahan dapur biasa punya rahasia kimia sekeren ini? Penasaran sama fakta apa lagi? #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar #serunikitu",
+      "video_path": "output/2026-12-24_rahasia-kristal-garam-dapur/2026-12-24_rahasia-kristal-garam-dapur.mp4",
+      "publish_id": "6b2c9e4cde1d1d2f745986b0",
       "status": "publishing"
     }
   ]
