@@ -1,10 +1,10 @@
 {
-  "current_day": 16,
+  "current_day": 17,
   "total_generated": 30,
-  "total_posted": 15,
+  "total_posted": 16,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2026-12-24T04:01:28.340Z",
+  "last_run_at": "2026-12-25T04:02:36.682Z",
   "history": [
     {
       "hari": 1,
@@ -163,6 +163,17 @@
       "posted": true,
       "posted_date_wib": "2026-12-24",
       "generated_at": "2026-12-24T04:01:28.340Z"
+    },
+    {
+      "hari": 16,
+      "format": "reels",
+      "judul_topik": "Kenapa Baterai HP Lama-Lama Cepat Habis ('Ngedrop')?",
+      "output_dir": "output/hari-16",
+      "ig_media_id": "6b2dead84fa999b3a29b7887",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-25",
+      "generated_at": "2026-12-25T04:02:36.682Z"
     }
   ]
 }
