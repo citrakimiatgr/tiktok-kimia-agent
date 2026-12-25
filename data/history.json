@@ -1,5 +1,5 @@
 {
-  "last_category_index": 0,
+  "last_category_index": 1,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -159,6 +159,16 @@
       "caption": "Siapa sangka bahan dapur biasa punya rahasia kimia sekeren ini? Penasaran sama fakta apa lagi? #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar #serunikitu",
       "video_path": "output/2026-12-24_rahasia-kristal-garam-dapur/2026-12-24_rahasia-kristal-garam-dapur.mp4",
       "publish_id": "6b2c9e4cde1d1d2f745986b0",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-25T03:50:30.419383+00:00",
+      "category": "kimia_skincare",
+      "topic": "Kenapa Hyaluronic Acid bisa menahan air sampai ratusan kali beratnya",
+      "title": "Spons Air di Kulitmu",
+      "caption": "Ternyata begini cara kerja kimia Hyaluronic Acid di kulit kita! Skincare kalian udah ada kandungan ini belum? Tulis di komentar ya!\n\n#kimia #skincare #faktaunik #edukasi #sains #belajar",
+      "video_path": "output/2026-12-25_spons-air-di-kulitmu/2026-12-25_spons-air-di-kulitmu.mp4",
+      "publish_id": "6b2de803538ca3a48cd952cb",
       "status": "publishing"
     }
   ]
