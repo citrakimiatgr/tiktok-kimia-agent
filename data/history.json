@@ -1,5 +1,5 @@
 {
-  "last_category_index": 1,
+  "last_category_index": 2,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -169,6 +169,16 @@
       "caption": "Ternyata begini cara kerja kimia Hyaluronic Acid di kulit kita! Skincare kalian udah ada kandungan ini belum? Tulis di komentar ya!\n\n#kimia #skincare #faktaunik #edukasi #sains #belajar",
       "video_path": "output/2026-12-25_spons-air-di-kulitmu/2026-12-25_spons-air-di-kulitmu.mp4",
       "publish_id": "6b2de803538ca3a48cd952cb",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-26T03:43:15.213200+00:00",
+      "category": "kimia_rumah_tangga",
+      "topic": "Kenapa sendok perak lama-lama menghitam dan cara kilap lagi pakai aluminium foil",
+      "title": "Sendok Perak Hitam Jadi Kilap Lagi",
+      "caption": "Ternyata noda hitam di perak bisa hilang sendiri pakai aluminium foil dan garam. Kimia itu keren banget!\n\n#kimia #faktaunik #edukasi #sains #belajardirumah #tipsdapur",
+      "video_path": "output/2026-12-26_sendok-perak-hitam-jadi-kilap-lagi/2026-12-26_sendok-perak-hitam-jadi-kilap-lagi.mp4",
+      "publish_id": "6b2f37ce72c4c888251f0dd5",
       "status": "publishing"
     }
   ]
