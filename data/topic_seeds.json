@@ -1,5 +1,7 @@
 {
   "categories": [
+    "sejarah_nobel_kimia",
+    "sejarah_bahan_kimia",
     "kimia_makanan",
     "kimia_skincare",
     "kimia_rumah_tangga",
@@ -7,6 +9,66 @@
     "mitos_vs_fakta"
   ],
   "seeds": [
+    {
+      "category": "sejarah_nobel_kimia",
+      "topic": "Kisah Marie Curie: Satu-Satunya Peraih Nobel Fisika dan Nobel Kimia!",
+      "angle": "Menemukan Polonium dan Radium dari berton-ton bijih pitchblende hingga membuka era radioterapi medis"
+    },
+    {
+      "category": "sejarah_nobel_kimia",
+      "topic": "Hadiah Nobel Kimia 2019: Penemuan Baterai Lithium-Ion di HP Kita",
+      "angle": "Goodenough, Whittingham, dan Yoshino merancang aliran ion litium yang membuat gadget bisa dicas ulang ribuan kali"
+    },
+    {
+      "category": "sejarah_nobel_kimia",
+      "topic": "Hadiah Nobel Kimia 1918: Reaksi Haber-Bosch yang Mengubah Udara Jadi Pupuk",
+      "angle": "Mengubah gas nitrogen di udara menjadi amonia sehingga menyelamatkan miliaran orang dari kelaparan"
+    },
+    {
+      "category": "sejarah_nobel_kimia",
+      "topic": "Hadiah Nobel Kimia 2020: CRISPR Gunting DNA Terkecil di Dunia",
+      "angle": "Emmanuelle Charpentier dan Jennifer Doudna meniru sistem pertahanan bakteri untuk mengedit gen dengan presisi"
+    },
+    {
+      "category": "sejarah_nobel_kimia",
+      "topic": "Hadiah Nobel Kimia 1964: Dorothy Hodgkin Pemeta Struktur Penisilin dan Vitamin B12",
+      "angle": "Menggunakan kristalografi sinar-X untuk memetakan posisi atom obat sehingga antibiotik bisa diproduksi massal"
+    },
+    {
+      "category": "sejarah_bahan_kimia",
+      "topic": "Sejarah Alfred Nobel: Penemu Dinamit yang Menciptakan Hadiah Nobel",
+      "angle": "Menstabilkan nitrogliserin dengan tanah diatom menjadi dinamit lalu mewariskan kekayaannya untuk perdamaian dan sains"
+    },
+    {
+      "category": "sejarah_bahan_kimia",
+      "topic": "Sejarah Tabel Periodik Mendeleev: Meramal Unsur yang Belum Ditemukan",
+      "angle": "Dmitri Mendeleev menyusun 63 unsur di tahun 1869 dan berani meninggalkan kotak kosong yang terbukti benar bertahun-tahun kemudian"
+    },
+    {
+      "category": "sejarah_bahan_kimia",
+      "topic": "Sejarah Klorin dan Kaporit: Bahan Kimia yang Menyelamatkan Jutaan Nyawa",
+      "angle": "Disinfeksi air minum dengan klorin sejak 1908 berhasil membasmi wabah kolera dan tifus di kota-kota besar dunia"
+    },
+    {
+      "category": "sejarah_bahan_kimia",
+      "topic": "Sejarah Sabun 2800 SM: Dari Abu Kayu Babilonia ke Surfaktan Modern",
+      "angle": "Reaksi saponifikasi antara lemak dan basa abu kayu sejak zaman kuno yang kini berevolusi menjadi sabun modern"
+    },
+    {
+      "category": "sejarah_bahan_kimia",
+      "topic": "Sejarah Pewarna Ungu Mauveine: Kecelakaan Eksperimen Remaja 18 Tahun",
+      "angle": "William Perkin di tahun 1856 gagal membuat obat malaria tapi malah menciptakan pewarna sintetis pertama di dunia"
+    },
+    {
+      "category": "sejarah_bahan_kimia",
+      "topic": "Sejarah Aspirin: Dari Kulit Pohon Willow Kuno Jadi Obat Sejuta Umat",
+      "angle": "Felix Hoffmann memodifikasi asam salisilat menjadi asam asetilsalisilat pada 1897 agar lebih ramah di lambung"
+    },
+    {
+      "category": "sejarah_nobel_kimia",
+      "topic": "Hadiah Nobel Kimia 2023: Quantum Dots Rahasia Warna Layar TV Super Tajam",
+      "angle": "Nanokristal semikonduktor berukuran sangat kecil yang memancarkan warna berbeda hanya dari perbedaan ukurannya"
+    },
     {
       "category": "kimia_makanan",
       "topic": "Kenapa bawang merah bikin mata perih dan cara kimia menghentikannya",
