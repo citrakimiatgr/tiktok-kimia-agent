@@ -16,7 +16,7 @@ OUTLINE = (24, 34, 56)
 
 
 def detect_cartoon_theme(text: str, mood: str = "") -> str:
-    """Pilih adegan animasi kartun spesifik (14 storyboard) mengikuti kalimat yang sedang dibicarakan."""
+    """Pilih adegan animasi kartun spesifik (18 storyboard) mengikuti kalimat yang sedang dibicarakan."""
     low = text.lower()
     # 1. Prioritas aksi spesifik per adegan (supaya tiap adegan dalam 1 video berubah visualnya!)
     if mood == "celebrate" or any(
@@ -36,7 +36,25 @@ def detect_cartoon_theme(text: str, mood: str = "") -> str:
     ):
         return "dosage"
 
-    # 2. Adegan fakta sains & topik kimia spesifik
+    # 2. Adegan Sejarah Kimia, Peraih Nobel Kimia, Tabel Periodik, & Inovasi Modern
+    if any(
+        k in low for k in ("tabel periodik", "mendeleev", "unsur", "radium", "polonium", "galium", "nobelium", "nomor atom", "puzzle", "simbol kimia")
+    ):
+        return "periodic_table"
+    if any(
+        k in low for k in ("baterai", "lithium", "hp", "cas", "crispr", "dna", "genetik", "penisilin", "antibiotik", "bakteri", "virus", "sel", "gen")
+    ):
+        return "battery_dna"
+    if any(
+        k in low for k in ("nobel", "curie", "penghargaan", "hadiah nobel", "peraih", "medali", "ilmuwan", "pionir", "hodgkin", "haber", "bosch", "penemu")
+    ):
+        return "nobel_medal"
+    if any(
+        k in low for k in ("sejarah", "abad", "tahun 1", "babilonia", "kuno", "zaman", "dulu", "masa lalu", "awal mula", "perkin", "dinamit", "1869", "1856", "1908", "2800", "kisah", "asal-usul")
+    ):
+        return "history_timeline"
+
+    # 3. Adegan fakta sains & topik kimia spesifik
     if any(k in low for k in ("kembang api", "warna-warni", "stronsium", "barium", "elektron", "nyala", "eksoterm", "ledakan", "kilatan")):
         return "fireworks"
     if any(k in low for k in ("emas", "karat", "besi", "logam", "oksidasi", "keropos", "aqua regia", "korosi")):
@@ -112,6 +130,42 @@ def compute_audio_envelope(audio_path: Optional[Path], num_frames: int, fps: int
 
 def _theme_palette(theme: str) -> dict[str, tuple[int, int, int]]:
     palettes = {
+        "nobel_medal": {
+            "sky_top": (18, 24, 68),
+            "sky_bot": (67, 56, 148),
+            "accent": (250, 204, 21),
+            "accent2": (253, 224, 71),
+            "desk": (15, 23, 42),
+            "desk_top": (250, 204, 21),
+            "liquid": (250, 204, 21),
+        },
+        "history_timeline": {
+            "sky_top": (69, 26, 3),
+            "sky_bot": (161, 98, 7),
+            "accent": (254, 240, 138),
+            "accent2": (251, 146, 60),
+            "desk": (45, 20, 6),
+            "desk_top": (251, 191, 36),
+            "liquid": (251, 191, 36),
+        },
+        "periodic_table": {
+            "sky_top": (19, 32, 74),
+            "sky_bot": (13, 148, 136),
+            "accent": (45, 212, 191),
+            "accent2": (250, 204, 21),
+            "desk": (15, 23, 42),
+            "desk_top": (45, 212, 191),
+            "liquid": (45, 212, 191),
+        },
+        "battery_dna": {
+            "sky_top": (15, 23, 66),
+            "sky_bot": (6, 128, 145),
+            "accent": (52, 211, 153),
+            "accent2": (56, 189, 248),
+            "desk": (10, 25, 47),
+            "desk_top": (52, 211, 153),
+            "liquid": (52, 211, 153),
+        },
         "fireworks": {
             "sky_top": (12, 16, 48),
             "sky_bot": (49, 26, 94),
@@ -340,7 +394,146 @@ def _draw_animated_hero_prop(
     bob = int(math.sin(t * 2.8) * 14 * s)
     cy = cy + bob
 
-    if theme == "fireworks":
+    if theme == "nobel_medal":
+        # Radiant rotating sunburst rays behind gleaming golden Nobel Prize medal!
+        for ray in range(12):
+            ang = t * 0.7 + ray * (2.0 * math.pi / 12.0)
+            x1 = cx + int(math.cos(ang) * 70 * s)
+            y1 = cy + int(math.sin(ang) * 70 * s)
+            x2 = cx + int(math.cos(ang) * 185 * s)
+            y2 = cy + int(math.sin(ang) * 185 * s)
+            draw.line([(x1, y1), (x2, y2)], fill=(253, 224, 71), width=max(4, int(9 * s)))
+        # Royal blue medal ribbon on top
+        rib_pts = [
+            (cx - int(68 * s), cy - int(155 * s)),
+            (cx - int(18 * s), cy - int(155 * s)),
+            (cx + int(10 * s), cy - int(55 * s)),
+            (cx - int(35 * s), cy - int(55 * s)),
+        ]
+        rib_pts2 = [
+            (cx + int(68 * s), cy - int(155 * s)),
+            (cx + int(18 * s), cy - int(155 * s)),
+            (cx - int(10 * s), cy - int(55 * s)),
+            (cx + int(35 * s), cy - int(55 * s)),
+        ]
+        draw.polygon(rib_pts, fill=(37, 99, 235), outline=OUTLINE)
+        draw.polygon(rib_pts2, fill=(29, 78, 216), outline=OUTLINE)
+        # Pulsing golden Nobel medallion
+        pulse = 1.0 + 0.05 * math.sin(t * 4.5)
+        mr = int(106 * s * pulse)
+        draw.ellipse([cx - mr, cy - mr + int(12 * s), cx + mr, cy + mr + int(12 * s)], fill=(250, 204, 21), outline=OUTLINE, width=7)
+        ir = int(82 * s * pulse)
+        draw.ellipse([cx - ir, cy - ir + int(12 * s), cx + ir, cy + ir + int(12 * s)], fill=(234, 179, 8), outline=(254, 240, 138), width=5)
+        # Bold star emblem inside medal
+        _draw_sparkle(draw, cx, cy + int(12 * s), int(54 * s * pulse), (255, 251, 235))
+        # Floating celebration stars around medal
+        for i in range(4):
+            ang = t * 1.4 + i * (math.pi / 2.0)
+            sx = cx + int(math.cos(ang) * 165 * s)
+            sy = cy + int(math.sin(ang) * 115 * s)
+            _draw_sparkle(draw, sx, sy, int((18 + 6 * math.sin(t * 6 + i)) * s), (254, 240, 138))
+
+    elif theme == "history_timeline":
+        # Glowing vintage parchment scroll + animated ticking history clock + milestone dots!
+        sw, sh = int(175 * s), int(102 * s)
+        # Parchment body
+        draw.rounded_rectangle([cx - sw, cy - sh, cx + sw, cy + sh], radius=20, fill=(254, 243, 199), outline=OUTLINE, width=6)
+        # Left & right rolled scroll cylinders
+        for side in (-1, 1):
+            rx = cx + side * sw
+            draw.rounded_rectangle([rx - int(22 * s), cy - sh - int(14 * s), rx + int(22 * s), cy + sh + int(14 * s)], radius=16, fill=(217, 119, 6), outline=OUTLINE, width=5)
+        # Animated timeline line & 4 glowing milestone nodes inside scroll
+        ty = cy + int(18 * s)
+        draw.line([(cx - int(125 * s), ty), (cx + int(125 * s), ty)], fill=(146, 64, 14), width=6)
+        active_node = int(t * 1.6) % 4
+        node_cols = [(239, 68, 68), (56, 189, 248), (52, 211, 153), (250, 204, 21)]
+        for i in range(4):
+            nx = cx - int(105 * s) + i * int(70 * s)
+            nr = int((22 if i == active_node else 14) * s)
+            draw.ellipse([nx - nr, ty - nr, nx + nr, ty + nr], fill=node_cols[i], outline=OUTLINE, width=4)
+        # Decorative ancient script lines above timeline
+        for row in range(2):
+            ly = cy - int(55 * s) + row * int(26 * s)
+            draw.line([(cx - int(115 * s), ly), (cx + int(85 * s) - row * int(35 * s), ly)], fill=(180, 83, 9), width=6)
+        # Animated ticking pocket watch floating at upper right
+        wx, wy, wr = cx + int(148 * s), cy - int(96 * s), int(54 * s)
+        draw.ellipse([wx - wr, wy - wr, wx + wr, wy + wr], fill=(250, 204, 21), outline=OUTLINE, width=5)
+        draw.ellipse([wx - wr + 10, wy - wr + 10, wx + wr - 10, wy + wr - 10], fill=(255, 255, 255), outline=OUTLINE, width=3)
+        h_ang = t * 1.2
+        m_ang = t * 5.0
+        draw.line([(wx, wy), (wx + int(math.cos(h_ang) * wr * 0.45), wy + int(math.sin(h_ang) * wr * 0.45))], fill=OUTLINE, width=6)
+        draw.line([(wx, wy), (wx + int(math.cos(m_ang) * wr * 0.68), wy + int(math.sin(m_ang) * wr * 0.68))], fill=(239, 68, 68), width=4)
+
+    elif theme == "periodic_table":
+        # 6 vibrant animated bouncing periodic table element tiles!
+        tiles = [
+            ("Ra", "88", (52, 211, 153)),
+            ("Au", "79", (250, 204, 21)),
+            ("Cl", "17", (56, 189, 248)),
+            ("Li", "3", (244, 114, 182)),
+            ("C", "6", (167, 139, 250)),
+            ("No", "102", (251, 146, 60)),
+        ]
+        tw = int(92 * s)
+        th = int(98 * s)
+        gap_x = int(114 * s)
+        gap_y = int(118 * s)
+        sym_font = _load_thumb_font(max(16, int(36 * s)))
+        num_font = _load_thumb_font(max(11, int(17 * s)))
+        for idx, (sym, num, col) in enumerate(tiles):
+            col_i = idx % 3
+            row_i = idx // 3
+            wave_y = int(math.sin(t * 4.2 + idx * 0.85) * 12 * s)
+            tx = cx + (col_i - 1) * gap_x
+            ty = cy + (row_i * gap_y) - int(55 * s) + wave_y
+            draw.rounded_rectangle([tx - tw // 2, ty - th // 2, tx + tw // 2, ty + th // 2], radius=16, fill=col, outline=OUTLINE, width=5)
+            draw.text((tx - tw // 2 + int(10 * s), ty - th // 2 + int(6 * s)), num, fill=OUTLINE, font=num_font)
+            sb = draw.textbbox((0, 0), sym, font=sym_font)
+            sw_txt = sb[2] - sb[0]
+            draw.text((tx - sw_txt // 2, ty - int(14 * s)), sym, fill=(255, 255, 255), font=sym_font, stroke_width=3, stroke_fill=OUTLINE)
+
+    elif theme == "battery_dna":
+        # Left: animated twisting colorful DNA double helix; Right: glowing charging Lithium-Ion battery!
+        dx_c = cx - int(115 * s)
+        helix_h = int(195 * s)
+        rung_cols = [(244, 114, 182), (56, 189, 248), (250, 204, 21), (52, 211, 153)]
+        for i in range(9):
+            frac = i / 8.0
+            yy = cy - helix_h // 2 + int(frac * helix_h)
+            phase = frac * math.pi * 2.2 + t * 3.4
+            x_off = int(math.sin(phase) * 52 * s)
+            draw.line([(dx_c - x_off, yy), (dx_c + x_off, yy)], fill=rung_cols[i % 4], width=max(4, int(7 * s)))
+            r1 = int((11 + 3 * math.cos(phase)) * s)
+            r2 = int((11 - 3 * math.cos(phase)) * s)
+            draw.ellipse([dx_c - x_off - r1, yy - r1, dx_c - x_off + r1, yy + r1], fill=(56, 189, 248), outline=OUTLINE, width=3)
+            draw.ellipse([dx_c + x_off - r2, yy - r2, dx_c + x_off + r2, yy + r2], fill=(244, 114, 182), outline=OUTLINE, width=3)
+
+        # Right: glowing animated charging Lithium-Ion battery
+        bx_c = cx + int(108 * s)
+        bw, bh = int(76 * s), int(112 * s)
+        # Battery terminal cap
+        draw.rounded_rectangle([bx_c - int(32 * s), cy - bh - int(22 * s), bx_c + int(32 * s), cy - bh + int(6 * s)], radius=8, fill=(226, 232, 240), outline=OUTLINE, width=5)
+        # Battery body
+        draw.rounded_rectangle([bx_c - bw, cy - bh, bx_c + bw, cy + bh], radius=22, fill=(15, 23, 42), outline=OUTLINE, width=6)
+        # Animated rising green charge bars (1..4)
+        bars = 1 + int((t * 1.8) % 4)
+        bar_h = int(38 * s)
+        for b in range(bars):
+            by_bot = cy + bh - int(16 * s) - b * int(48 * s)
+            bar_col = (52, 211, 153) if bars >= 3 else (250, 204, 21)
+            draw.rounded_rectangle([bx_c - bw + int(16 * s), by_bot - bar_h, bx_c + bw - int(16 * s), by_bot], radius=10, fill=bar_col, outline=OUTLINE, width=3)
+        # Glowing yellow lightning bolt overlay
+        bolt = [
+            (bx_c + int(8 * s), cy - int(55 * s)),
+            (bx_c - int(26 * s), cy + int(4 * s)),
+            (bx_c + int(2 * s), cy + int(4 * s)),
+            (bx_c - int(12 * s), cy + int(56 * s)),
+            (bx_c + int(28 * s), cy - int(6 * s)),
+            (bx_c + int(0 * s), cy - int(6 * s)),
+        ]
+        draw.polygon(bolt, fill=(250, 204, 21), outline=OUTLINE)
+
+    elif theme == "fireworks":
         # 3 animated colorful fireworks bursting in the night sky!
         bursts = [
             (cx - int(155 * s), cy - int(40 * s), (239, 68, 68), 0.0),
@@ -939,6 +1132,14 @@ def render_cartoon_scene_clip(
             t = f / float(fps)
             frame = backdrop.copy()
             draw = ImageDraw.Draw(frame)
+
+            # Animated floating background chemistry bubbles/particles for lively cartoon feel
+            for bp_i in range(6):
+                b_phase = (t * 0.28 + bp_i * 0.17) % 1.0
+                bx = int(width * (0.08 + bp_i * 0.17)) + int(math.sin(t * 1.8 + bp_i * 1.3) * 22)
+                by = int(height * (0.85 - b_phase * 0.78))
+                br = 10 + (bp_i % 3) * 6
+                draw.ellipse([bx - br, by - br, bx + br, by + br], outline=(255, 255, 255), width=2)
 
             # Twinkling background sparkles
             for sp_i in range(5):
