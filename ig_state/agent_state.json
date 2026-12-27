@@ -1,10 +1,10 @@
 {
-  "current_day": 18,
+  "current_day": 19,
   "total_generated": 30,
-  "total_posted": 17,
+  "total_posted": 18,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2026-12-26T04:06:42.171Z",
+  "last_run_at": "2026-12-27T03:37:58.993Z",
   "history": [
     {
       "hari": 1,
@@ -185,6 +185,17 @@
       "posted": true,
       "posted_date_wib": "2026-12-26",
       "generated_at": "2026-12-26T04:06:42.171Z"
+    },
+    {
+      "hari": 18,
+      "format": "reels",
+      "judul_topik": "Kenapa Darah Manusia Merah, Tapi Darah Gurita Berwarna Biru?",
+      "output_dir": "output/hari-18",
+      "ig_media_id": "6b308813f0a6404b149d5d3a",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-27",
+      "generated_at": "2026-12-27T03:37:58.993Z"
     }
   ]
 }
