@@ -1,5 +1,5 @@
 {
-  "last_category_index": 4,
+  "last_category_index": 5,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -199,6 +199,16 @@
       "caption": "Ternyata ikatan kimia ini yang bikin telur anti nempel! Punya pengalaman teflon ngelupas? Cerita di bawah ya! #kimia #sains #faktaunik #edukasi\n\n#kimia #sains #faktaunik #edukasi #belajar #tipsdapur",
       "video_path": "output/2026-12-27_rahasia-kimia-teflon/2026-12-27_rahasia-kimia-teflon.mp4",
       "publish_id": "6b308aa30c339a618bff905a",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-28T03:56:22.620316+00:00",
+      "category": "fakta_unsur_unik",
+      "topic": "Intan dan isi pensil terbuat dari unsur yang sama persis yaitu Karbon",
+      "title": "Intan vs Grafit",
+      "caption": "Nggak nyangka kan kalau intan dan isi pensil itu kembar tapi beda nasib? Coba tebak benda apa lagi yang unsurnya sama! #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar #pengetahuan",
+      "video_path": "output/2026-12-28_intan-vs-grafit/2026-12-28_intan-vs-grafit.mp4",
+      "publish_id": "6b31dde34387e8ed9eadf248",
       "status": "publishing"
     }
   ]
