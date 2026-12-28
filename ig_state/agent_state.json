@@ -1,10 +1,10 @@
 {
-  "current_day": 19,
+  "current_day": 20,
   "total_generated": 30,
-  "total_posted": 18,
+  "total_posted": 19,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2026-12-27T03:37:58.993Z",
+  "last_run_at": "2026-12-28T04:10:44.835Z",
   "history": [
     {
       "hari": 1,
@@ -196,6 +196,17 @@
       "posted": true,
       "posted_date_wib": "2026-12-27",
       "generated_at": "2026-12-27T03:37:58.993Z"
+    },
+    {
+      "hari": 19,
+      "format": "reels",
+      "judul_topik": "Bagaimana Kulkas Bisa Dingin Tanpa 'Membuat Rasa Dingin'?",
+      "output_dir": "output/hari-19",
+      "ig_media_id": "6b31e1414c02b88b08226419",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-28",
+      "generated_at": "2026-12-28T04:10:44.835Z"
     }
   ]
 }
