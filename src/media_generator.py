@@ -244,6 +244,49 @@ class MediaGenerator:
         logger.warning("Beralih otomatis ke Edge-TTS Bahasa Indonesia (%s).", last_exc)
         return self.generate_scene_audio_edge(scene, output_path)
 
+    def generate_scene_audio_gtts(
+        self, scene: ScenePlan, output_path: Path
+    ) -> tuple[Path, float, list[dict[str, float | str]]]:
+        """Fallback TTS Bahasa Indonesia yang stabil 100% di IP datacenter VPS (gratis)."""
+        from gtts import gTTS
+
+        raw_mp3 = output_path.with_name(output_path.stem + "_raw.mp3")
+        final_mp3 = output_path.with_suffix(".mp3")
+        final_mp3.parent.mkdir(parents=True, exist_ok=True)
+        logger.info("Generate voiceover scene %d dengan gTTS Bahasa Indonesia...", scene.scene_number)
+
+        def _call():
+            tts = gTTS(text=scene.narration, lang="id", tld="co.id", slow=False)
+            tts.save(str(raw_mp3))
+
+        _retry(_call, attempts=3, base_delay=1.5)
+
+        # Percepat halus 1.12x agar ritme bicara lebih energik untuk TikTok
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-i",
+                str(raw_mp3),
+                "-filter:a",
+                "atempo=1.12",
+                "-c:a",
+                "libmp3lame",
+                "-q:a",
+                "2",
+                str(final_mp3),
+            ],
+            check=True,
+        )
+        raw_mp3.unlink(missing_ok=True)
+
+        duration = measure_audio_duration(final_mp3)
+        timings = estimate_word_timings(scene.narration, duration)
+        return final_mp3, duration, timings
+
     def generate_scene_audio_edge(
         self, scene: ScenePlan, output_path: Path
     ) -> tuple[Path, float, list[dict[str, float | str]]]:
@@ -257,10 +300,10 @@ class MediaGenerator:
             self.settings.edge_tts_voice,
         )
 
-        async def _synthesize() -> list[dict[str, float | str]]:
+        async def _synthesize(voice_name: str) -> list[dict[str, float | str]]:
             communicate = edge_tts.Communicate(
                 text=scene.narration,
-                voice=self.settings.edge_tts_voice,
+                voice=voice_name,
                 rate="+6%",
             )
             timings: list[dict[str, float | str]] = []
@@ -280,11 +323,15 @@ class MediaGenerator:
                         )
             return timings
 
-        word_timings = asyncio.run(_synthesize())
-        duration = measure_audio_duration(mp3_path)
-        if not word_timings:
-            word_timings = estimate_word_timings(scene.narration, duration)
-        return mp3_path, duration, word_timings
+        try:
+            word_timings = asyncio.run(_synthesize(self.settings.edge_tts_voice))
+            duration = measure_audio_duration(mp3_path)
+            if not word_timings:
+                word_timings = estimate_word_timings(scene.narration, duration)
+            return mp3_path, duration, word_timings
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Edge-TTS gagal/dibatasi di IP server (%s). Beralih otomatis ke gTTS Indonesia.", exc)
+            return self.generate_scene_audio_gtts(scene, output_path)
 
     def generate_all_media(
         self, script: VideoScript, work_dir: Path, *, dry_run: bool = False
@@ -303,7 +350,9 @@ class MediaGenerator:
                 audio_path, duration, timings = self._create_placeholder_audio(scene, audio_base)
             else:
                 self.generate_scene_image(scene, img_path)
-                if self.settings.tts_provider == "edge":
+                if self.settings.tts_provider == "gtts":
+                    audio_path, duration, timings = self.generate_scene_audio_gtts(scene, audio_base)
+                elif self.settings.tts_provider == "edge":
                     audio_path, duration, timings = self.generate_scene_audio_edge(scene, audio_base)
                 else:
                     audio_path, duration, timings = self.generate_scene_audio_gemini(scene, audio_base)
