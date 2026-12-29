@@ -323,15 +323,37 @@ class MediaGenerator:
                         )
             return timings
 
+        alt_voice = (
+            "id-ID-GadisNeural"
+            if self.settings.edge_tts_voice != "id-ID-GadisNeural"
+            else "id-ID-ArdiNeural"
+        )
+        attempts = [
+            (self.settings.edge_tts_voice, 0.0),
+            (self.settings.edge_tts_voice, 2.5),
+            (alt_voice, 3.0),
+        ]
+        last_exc: Exception | None = None
+        for voice_name, delay_sec in attempts:
+            if delay_sec > 0:
+                time.sleep(delay_sec)
+            try:
+                word_timings = asyncio.run(_synthesize(voice_name))
+                if mp3_path.exists() and mp3_path.stat().st_size > 100:
+                    duration = measure_audio_duration(mp3_path)
+                    if not word_timings:
+                        word_timings = estimate_word_timings(scene.narration, duration)
+                    return mp3_path, duration, word_timings
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                logger.warning("Edge-TTS (%s) gagal sementara: %s", voice_name, exc)
+
+        logger.warning("Semua percobaan Edge-TTS gagal (%s). Mencoba fallback gTTS / Gemini TTS...", last_exc)
         try:
-            word_timings = asyncio.run(_synthesize(self.settings.edge_tts_voice))
-            duration = measure_audio_duration(mp3_path)
-            if not word_timings:
-                word_timings = estimate_word_timings(scene.narration, duration)
-            return mp3_path, duration, word_timings
-        except Exception as exc:  # noqa: BLE001
-            logger.warning("Edge-TTS gagal/dibatasi di IP server (%s). Beralih otomatis ke gTTS Indonesia.", exc)
             return self.generate_scene_audio_gtts(scene, output_path)
+        except Exception as gtts_exc:  # noqa: BLE001
+            logger.warning("gTTS fallback gagal (%s). Beralih ke Gemini TTS...", gtts_exc)
+            return self.generate_scene_audio_gemini(scene, output_path)
 
     def generate_all_media(
         self, script: VideoScript, work_dir: Path, *, dry_run: bool = False
