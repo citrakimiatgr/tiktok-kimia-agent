@@ -1,5 +1,5 @@
 {
-  "last_category_index": 5,
+  "last_category_index": 6,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -209,6 +209,16 @@
       "caption": "Nggak nyangka kan kalau intan dan isi pensil itu kembar tapi beda nasib? Coba tebak benda apa lagi yang unsurnya sama! #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar #pengetahuan",
       "video_path": "output/2026-12-28_intan-vs-grafit/2026-12-28_intan-vs-grafit.mp4",
       "publish_id": "6b31dde34387e8ed9eadf248",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-29T13:59:12.175330+00:00",
+      "category": "mitos_vs_fakta",
+      "topic": "Kenapa bau tanah setelah hujan (petrichor) terasa menenangkan",
+      "title": "Misteri Wangi Habis Hujan",
+      "caption": "Siapa di sini yang selalu nungguin bau petrichor pas hujan turun? Ternyata ada penjelasan kimianya lho! #kimia #faktaunik #sains #edukasi #petrichor\n\n#kimia #faktaunik #sains #edukasi #petrichor #belajar",
+      "video_path": "output/2026-12-29_misteri-wangi-habis-hujan/2026-12-29_misteri-wangi-habis-hujan.mp4",
+      "publish_id": "6b33bcac460dafab885420c3",
       "status": "publishing"
     }
   ]
