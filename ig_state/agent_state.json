@@ -1,10 +1,10 @@
 {
-  "current_day": 20,
+  "current_day": 21,
   "total_generated": 30,
-  "total_posted": 19,
+  "total_posted": 20,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2026-12-28T04:10:44.835Z",
+  "last_run_at": "2026-12-29T11:01:06.559Z",
   "history": [
     {
       "hari": 1,
@@ -207,6 +207,17 @@
       "posted": true,
       "posted_date_wib": "2026-12-28",
       "generated_at": "2026-12-28T04:10:44.835Z"
+    },
+    {
+      "hari": 20,
+      "format": "reels",
+      "judul_topik": "Kenapa Air Garam Menghantarkan Listrik, Tapi Air Gula Tidak?",
+      "output_dir": "output/hari-20",
+      "ig_media_id": "6b3392eee9c61f303e25f494",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-29",
+      "generated_at": "2026-12-29T11:01:06.559Z"
     }
   ]
 }
