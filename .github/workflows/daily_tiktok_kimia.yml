@@ -1,9 +1,9 @@
 name: Daily TikTok Kimia Agent
 
 on:
-  schedule:
+  # [Disabled - triggered exactly on-time by GCP VM] schedule:
     # Jalan otomatis setiap hari pukul 10:00 WIB (03:00 UTC) gratis 24/7 di GitHub Actions
-    - cron: "0 3 * * *"
+  # [Disabled - triggered exactly on-time by GCP VM] - cron: "0 3 * * *"
   workflow_dispatch:
     inputs:
       custom_topic:
