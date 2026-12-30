@@ -1,5 +1,5 @@
 {
-  "last_category_index": 0,
+  "last_category_index": 1,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -229,6 +229,16 @@
       "caption": "Kisah perjuangan Marie Curie memang gila banget! Berkorban demi sains. Menurut kalian, ilmuwan siapa lagi yang paling keren? Tulis di komentar ya!\n\n#kimia #faktaunik #edukasi #sains #belajar #sejarah #mariecurie",
       "video_path": "output/2026-12-30_kisah-hebat-marie-curie/2026-12-30_kisah-hebat-marie-curie.mp4",
       "publish_id": "6b34743b1d9e51600266e97a",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-30T03:12:14.679327+00:00",
+      "category": "custom",
+      "topic": "Fungsi dan kegunaan formalin 37 persen",
+      "title": "Misteri Formalin Sebenarnya",
+      "caption": "Jangan main-main sama formalin ya guys! Kenali fungsi aslinya biar kita makin pintar. Pernah nemu makanan curiga formalin? Komentar di bawah!\n\n#kimia #faktaunik #edukasi #sains #belajardirumah #serutahu",
+      "video_path": "output/2026-12-30_misteri-formalin-sebenarnya/2026-12-30_misteri-formalin-sebenarnya.mp4",
+      "publish_id": "6b34768cae8be5817a5db564",
       "status": "publishing"
     }
   ]
