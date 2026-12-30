@@ -1,5 +1,5 @@
 {
-  "last_category_index": 6,
+  "last_category_index": 0,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -219,6 +219,16 @@
       "caption": "Siapa di sini yang selalu nungguin bau petrichor pas hujan turun? Ternyata ada penjelasan kimianya lho! #kimia #faktaunik #sains #edukasi #petrichor\n\n#kimia #faktaunik #sains #edukasi #petrichor #belajar",
       "video_path": "output/2026-12-29_misteri-wangi-habis-hujan/2026-12-29_misteri-wangi-habis-hujan.mp4",
       "publish_id": "6b33bcac460dafab885420c3",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-30T03:02:22.103103+00:00",
+      "category": "sejarah_nobel_kimia",
+      "topic": "Kisah Marie Curie: Satu-Satunya Peraih Nobel Fisika dan Nobel Kimia!",
+      "title": "Kisah Hebat Marie Curie",
+      "caption": "Kisah perjuangan Marie Curie memang gila banget! Berkorban demi sains. Menurut kalian, ilmuwan siapa lagi yang paling keren? Tulis di komentar ya!\n\n#kimia #faktaunik #edukasi #sains #belajar #sejarah #mariecurie",
+      "video_path": "output/2026-12-30_kisah-hebat-marie-curie/2026-12-30_kisah-hebat-marie-curie.mp4",
+      "publish_id": "6b34743b1d9e51600266e97a",
       "status": "publishing"
     }
   ]
