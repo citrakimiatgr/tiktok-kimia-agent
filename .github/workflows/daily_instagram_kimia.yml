@@ -1,9 +1,9 @@
 name: Daily Kimia Instagram Reels (@dmktgr)
 
 on:
-  schedule:
+  # [Disabled - triggered exactly on-time by GCP VM] schedule:
     # Jalan otomatis setiap hari pukul 10:15 WIB (03:15 UTC) — GRATIS 24/7
-    - cron: "15 3 * * *"
+  # [Disabled - triggered exactly on-time by GCP VM] - cron: "15 3 * * *"
   workflow_dispatch:
     inputs:
       post_format:
