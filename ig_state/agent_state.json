@@ -1,10 +1,10 @@
 {
-  "current_day": 22,
+  "current_day": 23,
   "total_generated": 30,
-  "total_posted": 21,
+  "total_posted": 22,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2026-12-30T03:16:38.567Z",
+  "last_run_at": "2026-12-31T03:17:03.205Z",
   "history": [
     {
       "hari": 1,
@@ -229,6 +229,17 @@
       "posted": true,
       "posted_date_wib": "2026-12-30",
       "generated_at": "2026-12-30T03:16:38.567Z"
+    },
+    {
+      "hari": 22,
+      "format": "reels",
+      "judul_topik": "Apa Itu 'Radikal Bebas' & Kenapa Kita Butuh Antioksidan?",
+      "output_dir": "output/hari-22",
+      "ig_media_id": "6b35c92c0b4687132f1f72a0",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2026-12-31",
+      "generated_at": "2026-12-31T03:17:03.205Z"
     }
   ]
 }
