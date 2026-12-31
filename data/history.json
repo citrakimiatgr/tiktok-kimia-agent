@@ -1,5 +1,5 @@
 {
-  "last_category_index": 2,
+  "last_category_index": 3,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -249,6 +249,16 @@
       "caption": "Jangan main-main sama bahan industri satu ini! Bahaya banget buat tubuh kita. Pernah nemu makanan curiga pakai formalin? Tulis di komentar ya!\n\n#kimia #faktaunik #edukasi #sains #belajar #formalin #serbasintesis",
       "video_path": "output/2026-12-30_fakta-kimia-formalin/2026-12-30_fakta-kimia-formalin.mp4",
       "publish_id": "6b34904b7535297593994c56",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2026-12-31T08:31:53.745986+00:00",
+      "category": "sejarah_nobel_kimia",
+      "topic": "Hadiah Nobel Kimia 2019: Penemuan Baterai Lithium-Ion di HP Kita",
+      "title": "Kekuatan Tersembunyi di Balik HP Kamu",
+      "caption": "Baterai HP kamu menyimpan sejarah sains yang luar biasa! Pernah mikir nggak gimana cara kerjanya? Tulis di komentar ya! #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar",
+      "video_path": "output/2026-12-31_kekuatan-tersembunyi-di-balik-hp-kamu/2026-12-31_kekuatan-tersembunyi-di-balik-hp-kamu.mp4",
+      "publish_id": "6b3612f61c5cb1d239529505",
       "status": "publishing"
     }
   ]
