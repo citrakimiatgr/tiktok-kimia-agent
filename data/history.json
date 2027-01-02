@@ -1,5 +1,5 @@
 {
-  "last_category_index": 4,
+  "last_category_index": 5,
   "videos": [
     {
       "date_utc": "2026-12-08T09:29:42.768136+00:00",
@@ -269,6 +269,16 @@
       "caption": "Tanpa kimia ini, separuh dari kita mungkin tidak pernah ada di bumi. Penemuan paling berjasa sepanjang sejarah! #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar #sejarah",
       "video_path": "output/2027-01-01_ubah-udara-jadi-roti/2027-01-01_ubah-udara-jadi-roti.mp4",
       "publish_id": "6b37171322dc65a612545e13",
+      "status": "publishing"
+    },
+    {
+      "date_utc": "2027-01-02T03:01:51.409153+00:00",
+      "category": "fakta_unsur_unik",
+      "topic": "Intan dan isi pensil terbuat dari unsur yang sama persis yaitu Karbon",
+      "title": "Intan vs Grafit",
+      "caption": "Ternyata cuma gara-gara susunan atomnya beda, nasibnya jadi beda jauh! Kalian tim intan atau tim pensil? #kimia #faktaunik #edukasi #sains #belajar\n\n#kimia #faktaunik #edukasi #sains #belajar #intan #pengetahuan",
+      "video_path": "output/2027-01-02_intan-vs-grafit/2027-01-02_intan-vs-grafit.mp4",
+      "publish_id": "6b38689ccbedc07239056cce",
       "status": "publishing"
     }
   ]
