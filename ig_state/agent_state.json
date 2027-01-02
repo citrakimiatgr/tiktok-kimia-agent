@@ -1,10 +1,10 @@
 {
-  "current_day": 24,
+  "current_day": 25,
   "total_generated": 30,
-  "total_posted": 23,
+  "total_posted": 24,
   "current_followers": 0,
   "target_followers": 5000,
-  "last_run_at": "2027-01-01T03:16:50.477Z",
+  "last_run_at": "2027-01-02T03:17:01.355Z",
   "history": [
     {
       "hari": 1,
@@ -251,6 +251,17 @@
       "posted": true,
       "posted_date_wib": "2027-01-01",
       "generated_at": "2027-01-01T03:16:50.477Z"
+    },
+    {
+      "hari": 24,
+      "format": "reels",
+      "judul_topik": "Rahasia Parfum: Kenapa Wanginya Berubah dari Pagi sampai Sore?",
+      "output_dir": "output/hari-24",
+      "ig_media_id": "6b386c2813610c1d85faa94f",
+      "publish_via": "zernio",
+      "posted": true,
+      "posted_date_wib": "2027-01-02",
+      "generated_at": "2027-01-02T03:17:01.355Z"
     }
   ]
 }
